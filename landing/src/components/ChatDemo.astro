@@ -6,9 +6,9 @@ import Icon from './Icon.astro';
 const base = import.meta.env.BASE_URL;
 const examples = [
   { id: 'files', label: 'Find a file', location: 'Downloads', request: 'Send me the venue brief from Downloads', title: 'Venue brief.pdf', detail: 'Original PDF', reply: 'Found in Downloads.', source: ['Site photos.zip', 'Venue brief.pdf', 'Workshop schedule.pdf'] },
-  { id: 'video', label: 'Stream video', location: 'Videos', request: 'Stream Coastline at dusk', title: 'Coastline at dusk', detail: 'PocketDesk player', reply: 'Found your video.', source: ['Harbor timelapse.mp4', 'Coastline at dusk.mp4', 'Workshop recap.mp4'] },
+  { id: 'video', label: 'Watch a video', location: 'Videos', request: 'Play Coastline at dusk', title: 'Coastline at dusk', detail: 'PocketDesk player', reply: 'Found your video.', source: ['Harbor timelapse.mp4', 'Coastline at dusk.mp4', 'Workshop recap.mp4'] },
   { id: 'clipboard', label: 'Copy text', location: 'Clipboard', request: 'Copy “Meet at the north entrance” to clipboard', title: 'Copied to desktop', detail: 'Clipboard', reply: 'Meet at the north entrance', source: ['Meet at the north entrance'] },
-  { id: 'log', label: 'Check a log', location: 'Exports', request: 'Show the last 3 lines of export.log', title: 'export.log', detail: 'Last 3 lines', reply: 'Render complete. Saved to Exports.', source: ['export.log', 'render-settings.json', 'Final cut.mp4'], lines: ['Rendering preview', 'Render complete', 'Saved to Exports'] },
+  { id: 'log', label: 'Check an export', location: 'Exports', request: 'Show the last 3 lines of export.log', title: 'export.log', detail: 'Last 3 lines', reply: 'Render complete. Saved to Exports.', source: ['export.log', 'render-settings.json', 'Final cut.mp4'], lines: ['Rendering preview', 'Render complete', 'Saved to Exports'] },
 ] as const;
 ---
 

@@ -407,49 +407,6 @@ body {
 .section { margin-top: var(--section-gap); }
 .section-head { margin-bottom: clamp(24px, 4vw, 42px); }
 
-.comparison { margin-top: clamp(42px, 6vw, 80px); }
-.comparison .section-head { font-size: clamp(1.9rem, 3.3vw, 2.9rem); }
-.comparison-grid { display: grid; gap: 12px; }
-.comparison-labels,
-.comparison-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 5px clamp(8px, 2vw, 16px);
-}
-.comparison-labels strong {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding-inline: clamp(10px, 2vw, 20px);
-  color: var(--color-ink-2);
-}
-.comparison-labels strong:last-child { color: var(--color-blue); }
-.comparison-labels svg { flex: none; }
-.comparison-row h3 {
-  grid-column: 1 / -1;
-  font-size: var(--text-sm);
-  letter-spacing: -0.01em;
-  line-height: 1.4;
-}
-.comparison-row p {
-  max-width: none;
-  padding: clamp(9px, 1.4vw, 14px) clamp(10px, 2vw, 20px);
-  border-radius: var(--radius-inner);
-  font-size: var(--text-sm);
-}
-.typical-way { background: var(--color-paper-2); color: var(--color-ink-2); }
-.comparison-row .pocketdesk-way {
-  border: 1px solid var(--color-message);
-  background: linear-gradient(115deg, var(--color-chat), var(--color-reply));
-  color: var(--color-stage-text);
-}
-.pocketdesk-way code {
-  display: block;
-  color: var(--color-chat-blue);
-  font-size: var(--text-xs);
-  overflow-wrap: anywhere;
-}
-
 .features-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -716,29 +673,76 @@ body {
 .connect-status:not(:empty) { margin-top: 9px; color: var(--color-ink); font-size: var(--text-sm); }
 .connect-demo { display: inline-block; margin-top: 18px; color: var(--color-blue); font-size: var(--text-sm); }
 
-.pricing { text-align: center; }
-.plan {
+.pricing .section-head { text-align: center; }
+.plan-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(24px, 4vw, 52px);
-  width: min(100%, 735px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-columns);
+  width: min(100%, 820px);
   margin-inline: auto;
-  padding: clamp(26px, 5vw, 56px);
-  border-radius: var(--radius-card);
-  border: 1px solid var(--color-rule-active);
-  background: linear-gradient(135deg, var(--color-raised), var(--color-paper-2));
-  box-shadow: var(--shadow-window);
-  text-align: left;
 }
-.price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px; }
-.price strong { font-size: clamp(3rem, 7vw, 5.6rem); line-height: 1; letter-spacing: -0.075em; }
-.price span, .purchase-note, .trial-note { color: var(--color-ink-2); font-size: var(--text-sm); }
-.trial-note { margin-bottom: 12px; }
-.purchase-note { margin-top: 8px; }
-.plan ul { margin: 0; padding: 0; list-style: none; }
-.plan li { padding: 11px 0; border-top: 1px solid var(--color-rule-active); }
-.plan li:last-child { border-bottom: 1px solid var(--color-rule-active); }
+.plan {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+}
+.plan-pro {
+  border-color: #58718c;
+  background: linear-gradient(150deg, #283440, var(--color-paper-2) 70%);
+}
+.price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.price strong { font-size: clamp(3rem, 6vw, 4.6rem); line-height: 1; letter-spacing: -0.065em; }
+.price span, .plan p { color: var(--color-ink-2); }
+.plan p { margin: 0; }
+.plan ul { color: var(--color-ink-2); margin: 0; padding-inline-start: 1.15rem; }
+.plan li + li { margin-top: var(--space-2xs); }
+.plan .button { margin-top: auto; }
+.plan .purchase-note { font-size: var(--text-sm); }
+
+.site-analytics { position: relative; width: 100%; }
+.site-analytics summary {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  list-style: none;
+}
+.site-analytics summary::-webkit-details-marker { display: none; }
+.site-analytics summary:hover { color: var(--color-accent); }
+.site-analytics[open] summary svg { transform: rotate(180deg); }
+.footer-grid .analytics-options {
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+  padding: var(--space-sm);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-inner);
+  color: var(--color-ink-2);
+  font-size: var(--text-xs);
+}
+.analytics-options label { display: flex; align-items: center; gap: var(--space-xs); min-height: 44px; cursor: pointer; }
+.analytics-options input { width: 16px; height: 16px; accent-color: var(--color-accent); }
+.analytics-prompt {
+  position: fixed;
+  z-index: 2;
+  right: var(--space-md);
+  bottom: var(--space-md);
+  width: min(22rem, calc(100% - 2 * var(--space-md)));
+  padding: var(--space-md);
+  border: 1px solid var(--color-rule-active);
+  border-radius: 12px;
+  background: var(--color-paper);
+  box-shadow: var(--shadow-popover);
+}
+.analytics-prompt p { margin-top: var(--space-2xs); color: var(--color-ink-2); font-size: var(--text-sm); }
+.footer-grid .analytics-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-xs); margin-top: var(--space-sm); }
 
 .faq-list {
   display: grid;
@@ -806,7 +810,6 @@ body {
   .platforms { column-gap: 3px; row-gap: 0; }
   .platform { padding-inline: 5px; }
   .platform svg { display: none; }
-  .comparison-labels strong { font-size: var(--text-sm); }
   .demo { margin-top: 16px; }
   .demo-view { grid-template-columns: minmax(0, 1fr); width: min(100%, 450px); margin-inline: auto; }
   .workspace {
@@ -836,7 +839,7 @@ body {
   .feature { grid-column: 1 / -1; grid-row: auto; min-height: auto; }
   .setup-steps { grid-template-columns: minmax(0, 1fr); }
   .setup-steps li + li { border-inline-start: 0; border-top: 1px solid var(--color-rule); }
-  .plan, .faq-list { grid-template-columns: minmax(0, 1fr); }
+  .plan-grid, .faq-list { grid-template-columns: minmax(0, 1fr); }
   .faq-list details:nth-last-child(2) { border-bottom: 0; }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -848,6 +851,5 @@ body {
 }
 
 @media (max-width: 24rem) {
-  .comparison-labels strong { padding-inline: 6px; font-size: var(--text-xs); }
   .demo-view { padding: 15px; }
 }

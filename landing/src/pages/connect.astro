@@ -20,8 +20,8 @@ const base = import.meta.env.BASE_URL;
       <a class="brand" href={base}><img src={`${base}pocketdesk.svg`} width="32" height="32" alt="" />PocketDesk</a>
 
       <header class="connect-intro">
-        <h1>Your phone did its part.</h1>
-        <p>Install PocketDesk on your computer, then pair it with Telegram on your phone.</p>
+        <h1>Connect your computer to Telegram</h1>
+        <p>Install PocketDesk on the computer you want to reach. Link it to Telegram and use it from your phone, including over mobile data.</p>
       </header>
 
       <section class="connect-options" aria-label="Choose where to start">
@@ -43,10 +43,11 @@ const base = import.meta.env.BASE_URL;
           <summary><span>I have PocketDesk open</span><Icon name="chevron" size={16} /></summary>
           <div class="connect-option">
             <ol>
-              <li>Find the pairing QR code in the PocketDesk app on your computer.</li>
+              <li>Find the QR code in the PocketDesk app on your computer.</li>
               <li>Scan that code with your phone’s camera. Open the Telegram link and tap <strong>Start</strong>.</li>
-              <li>See if your computer is paying attention. Send <code class="connect-message">/ping</code> in the chat.</li>
+              <li>Send <code class="connect-message">/ping</code> in Telegram to check the connection.</li>
             </ol>
+            <p>If PocketDesk doesn’t reply, check that the computer is awake, online, and running PocketDesk.</p>
           </div>
         </details>
       </section>
@@ -74,7 +75,7 @@ const base = import.meta.env.BASE_URL;
             }
           } catch (error) {
             if (error instanceof DOMException && error.name === 'AbortError') return;
-            status.textContent = 'Open the download page to share its address.';
+            status.textContent = 'Couldn’t share the link. Open the download page and copy its address from your browser.';
           }
         });
       }

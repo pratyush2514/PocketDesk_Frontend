@@ -1,0 +1,100 @@
+---
+import Icon from './Icon.astro';
+
+const key = import.meta.env.PUBLIC_POSTHOG_KEY?.trim();
+const host = import.meta.env.PUBLIC_POSTHOG_HOST?.trim() || 'https://us.i.posthog.com';
+---
+
+{key?.startsWith('phc_') && (
+  <>
+    <details class="site-analytics" data-site-analytics data-key={key} data-host={host} hidden>
+      <summary>Analytics settings <Icon name="chevron" size={14} /></summary>
+      <div class="analytics-options">
+        <p>Let PostHog record clicks, scrolling, and a replay of your visit to this page.</p>
+        <label><input type="checkbox" data-analytics-consent /> Share usage data</label>
+      </div>
+    </details>
+    <aside class="analytics-prompt" aria-label="Optional website analytics" data-analytics-prompt hidden>
+      <strong>Help improve this page</strong>
+      <p>Share clicks, scrolling, and a replay of your visit with PostHog. You can change this in the footer.</p>
+      <div class="analytics-actions">
+        <button class="button quiet" type="button" data-analytics-choice="denied">Skip</button>
+        <button class="button" type="button" data-analytics-choice="allowed">Allow analytics</button>
+      </div>
+    </aside>
+  </>
+)}
+
+<script>
+  const settings = document.querySelector<HTMLDetailsElement>('[data-site-analytics]');
+  const consent = settings?.querySelector<HTMLInputElement>('[data-analytics-consent]');
+  const prompt = document.querySelector<HTMLElement>('[data-analytics-prompt]');
+  const key = settings?.dataset.key;
+  const host = settings?.dataset.host;
+  const preferenceKey = 'pocketdesk:site-analytics';
+  let client: (typeof import('posthog-js'))['default'] | undefined;
+  let loading = false;
+
+  function start(input: HTMLInputElement, token: string, apiHost: string) {
+    if (loading) return;
+    loading = true;
+    void import('posthog-js').then(({ default: posthog }) => {
+      if (!input.checked) return;
+      posthog.init(token, {
+        api_host: apiHost,
+        autocapture: true,
+        capture_pageview: true,
+        capture_pageleave: true,
+        disable_session_recording: false,
+        enable_heatmaps: true,
+        person_profiles: 'never',
+        disable_surveys: true,
+        session_recording: { maskAllInputs: true },
+        persistence: 'localStorage',
+      });
+      client = posthog;
+    }).catch(() => {
+      // Analytics must never block the page.
+    }).finally(() => { loading = false; });
+  }
+
+  if (settings && consent && key && host) {
+    settings.hidden = false;
+    let preference: string | null = null;
+    try {
+      preference = localStorage.getItem(preferenceKey);
+    } catch {
+      // Storage can be disabled by the browser.
+    }
+    consent.checked = preference === 'allowed';
+    if (consent.checked) start(consent, key, host);
+    if (prompt && preference === null) prompt.hidden = false;
+    function applyPreference(input: HTMLInputElement, enabled: boolean, token: string, apiHost: string) {
+      input.checked = enabled;
+      if (prompt) prompt.hidden = true;
+      try {
+        localStorage.setItem(preferenceKey, enabled ? 'allowed' : 'denied');
+      } catch {
+        // Apply the choice for this visit even if it cannot persist.
+      }
+      if (enabled) {
+        if (client) client.opt_in_capturing({ captureEventName: false });
+        else start(input, token, apiHost);
+      } else {
+        client?.opt_out_capturing();
+      }
+    }
+    consent.addEventListener('change', () => applyPreference(consent, consent.checked, key, host));
+    for (const button of prompt?.querySelectorAll<HTMLButtonElement>('[data-analytics-choice]') ?? []) {
+      button.addEventListener('click', () => applyPreference(consent, button.dataset.analyticsChoice === 'allowed', key, host));
+    }
+    document.addEventListener('click', (event) => {
+      if (!consent.checked || !client || !(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>('a');
+      if (!link) return;
+      const installer = link.dataset.installer;
+      if (installer) client.capture('installer_clicked', { platform: installer }, { transport: 'sendBeacon' });
+      if (link.hasAttribute('data-pro-checkout')) client.capture('pro_checkout_clicked', {}, { transport: 'sendBeacon' });
+    });
+  }
+</script>
