@@ -1,0 +1,29 @@
+---
+import TrustLayout from '../layouts/TrustLayout.astro';
+import { base, bot, contact } from '../lib/site';
+
+const sections = [
+  ['setup', 'Setup and troubleshooting'],
+  ['contact', 'Contact PocketDesk'],
+] as const;
+---
+
+<TrustLayout slug="support" title="PocketDesk Support" icon="telegram" sections={sections} description="Get help pairing your computer, troubleshooting a connection, or contacting PocketDesk.">
+  <section id="setup">
+    <h2>Setup and troubleshooting</h2>
+    <ul>
+      <li>Follow the <a href={`${base}connect/`}>setup guide</a> to install the app and pair your computer.</li>
+      <li>Send <code>/ping</code> to the <a href={bot}>official PocketDesk bot</a> to test the connection. Check that your computer is awake, online, and running PocketDesk.</li>
+      <li>Check the <a href={`${base}#questions`}>FAQ</a> for help with transfers, expired links, and multiple computers.</li>
+    </ul>
+  </section>
+  <section id="contact">
+    <h2>Contact PocketDesk</h2>
+    {contact ? (
+      <p><a href={contact}>Contact support</a> for help with your device, a purchase, or a privacy request. For technical questions, include your operating system and PocketDesk version.</p>
+    ) : (
+      <p>Find the project maintainer through <a href="https://github.com/pratyush2514">Pratyush’s GitHub profile</a>. Use a private channel for purchases, privacy requests, and security issues.</p>
+    )}
+    <p>See <a href={`${base}security/#reporting`}>security reporting</a> for what to include if you think you’ve found a security issue.</p>
+  </section>
+</TrustLayout>

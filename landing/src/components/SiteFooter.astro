@@ -1,0 +1,38 @@
+---
+import SiteAnalytics from './SiteAnalytics.astro';
+import { base, bot, trustPages } from '../lib/site';
+
+interface Props {
+  isHome?: boolean;
+}
+
+const { isHome = false } = Astro.props;
+const home = isHome ? '' : base;
+---
+
+<footer class="container footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href={isHome ? '#top' : base}><img src={`${base}pocketdesk.svg`} width="34" height="34" alt="" />PocketDesk</a>
+      <p>Reach your computer from Telegram.</p>
+    </div>
+    <div>
+      <strong>Product</strong>
+      <a href={`${home}#features`}>Features</a>
+      <a href={`${home}#pricing`}>Pricing</a>
+      <a href={`${home}#download`} data-open-downloads={isHome || undefined}>Download</a>
+    </div>
+    <div>
+      <strong>Trust</strong>
+      {trustPages.map(({ slug, title }) => <a href={`${base}${slug}/`}>{title}</a>)}
+      {isHome && <SiteAnalytics />}
+    </div>
+    <div>
+      <strong>Help</strong>
+      <a href={`${base}connect/`}>Setup guide</a>
+      <a href={`${base}support/`}>Support</a>
+      <a href={bot}>Telegram bot</a>
+    </div>
+  </div>
+  <div class="footer-base"><span>Made by Pratyush</span><span>© 2026 PocketDesk</span></div>
+</footer>

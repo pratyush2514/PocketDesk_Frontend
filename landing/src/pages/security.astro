@@ -1,0 +1,39 @@
+---
+import TrustLayout from '../layouts/TrustLayout.astro';
+import { base, contact } from '../lib/site';
+
+const sections = [
+  ['pairing', 'Pairing and device access'],
+  ['search', 'Search and folder access'],
+  ['transfers', 'Files and video in transit'],
+  ['disconnect', 'Disconnect your devices'],
+  ['reporting', 'Report a security concern'],
+] as const;
+---
+
+<TrustLayout slug="security" title="Security" icon="lock" sections={sections} description="How PocketDesk connects your devices, protects large downloads, and gives you control over remote access.">
+  <section id="pairing">
+    <h2>Pairing and device access</h2>
+    <p>To pair a computer, scan the short-lived code in the desktop app and open the official PocketDesk bot in Telegram. The hosted relay ties the pairing to your Telegram account and uses encrypted connections for remote access. Treat your pairing code like a password and keep your Telegram account and desktop login secure.</p>
+  </section>
+  <section id="search">
+    <h2>Search and folder access</h2>
+    <p>The desktop app builds and searches the index on your computer. File access follows the folders you allow. A request can return excerpts, file details, or other content to Telegram, so give PocketDesk access only to folders you want to reach remotely.</p>
+  </section>
+  <section id="transfers">
+    <h2>Files and video in transit</h2>
+    <ul>
+      <li><strong>Telegram attachments and messages.</strong> Ordinary bot chat uses Telegram’s cloud messaging. These messages and attachments are outside Telegram’s end-to-end encrypted Secret Chats.</li>
+      <li><strong>Protected downloads.</strong> Your computer encrypts large files with a fresh AES-256-GCM key before upload. The download page decrypts the bytes in your browser. Anyone with the full link can download the file before it expires, so keep it private.</li>
+      <li><strong>Video playback.</strong> Remote playback may travel through the hosted relay. Treat any playback link as private while it is active.</li>
+    </ul>
+  </section>
+  <section id="disconnect">
+    <h2>Disconnect your devices</h2>
+    <p>Send <code>/unlink</code> to the bot to disconnect every computer linked to that chat and revoke its pairing credentials. If you lose access to Telegram, stop PocketDesk on your computer and secure your Telegram account. Later, open the app and pair again when you’re ready.</p>
+  </section>
+  <section id="reporting">
+    <h2>Report a security concern</h2>
+    <p>{contact ? <a href={contact}>Contact PocketDesk privately</a> : <>See the available contact options on <a href={`${base}support/#contact`}>PocketDesk Support</a></>}. Include the feature involved, your app version and operating system, and a short description of what happened. Leave out passwords, pairing codes, complete download links, and personal files.</p>
+  </section>
+</TrustLayout>

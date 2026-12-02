@@ -1,0 +1,44 @@
+---
+import TrustLayout from '../layouts/TrustLayout.astro';
+import { base } from '../lib/site';
+
+const sections = [
+  ['service', 'Using PocketDesk'],
+  ['responsibilities', 'Your devices and files'],
+  ['acceptable-use', 'Acceptable use'],
+  ['plans', 'Free and Pro'],
+  ['availability', 'Availability and changes'],
+  ['rights', 'Your rights and support'],
+] as const;
+---
+
+<TrustLayout slug="terms" title="Terms of Use" icon="file" sections={sections} description="The rules for using the PocketDesk app, website, and hosted Telegram integration.">
+  <p class="policy-date">Updated <time datetime="2026-12-02">December 2, 2026</time></p>
+  <section id="service">
+    <h2>Using PocketDesk</h2>
+    <p>By using PocketDesk’s website, desktop app, or hosted Telegram integration, you agree to these terms. You must be able to enter into this agreement under the laws that apply to you and meet the requirements of any third-party service you use with PocketDesk.</p>
+  </section>
+  <section id="responsibilities">
+    <h2>Your devices and files</h2>
+    <p>Only link computers you own or are authorized to manage. You are responsible for the folders you enable, the requests sent from your linked chat, and the people you share files or access links with.</p>
+    <p>You keep the rights you have in your content. You authorize PocketDesk to process the content needed to carry out your requests, such as searching a folder or delivering a file. The <a href={`${base}privacy/`}>Privacy Policy</a> describes how that information is handled.</p>
+  </section>
+  <section id="acceptable-use">
+    <h2>Acceptable use</h2>
+    <p>Use PocketDesk lawfully and respect other people’s privacy and intellectual property. Do not access devices or data without permission, distribute malware, harass people, bypass access or usage controls, or disrupt the service. PocketDesk may restrict access to address abusive use or protect the service and its users.</p>
+  </section>
+  <section id="plans">
+    <h2>Free and Pro</h2>
+    <p>Free is available under the limits shown on the <a href={`${base}#pricing`}>pricing page</a>. When Pro is available, checkout shows the price, any applicable taxes, and any purchase or refund terms before payment. A one-time Pro purchase does not renew automatically.</p>
+    <p>Pro access depends on the supported activation flow. If you replace a computer or need help with a purchase or refund, contact <a href={`${base}support/`}>PocketDesk Support</a> and keep your purchase reference handy.</p>
+  </section>
+  <section id="availability">
+    <h2>Availability and changes</h2>
+    <p>Remote features depend on your computer being awake and online, as well as on Telegram and PocketDesk’s hosted services. Features may be interrupted or changed for maintenance, security, or third-party service changes. Keep an independent backup of important files.</p>
+    <p>You can stop using PocketDesk at any time. Send <code>/unlink</code> in Telegram to disconnect your computers, then remove the desktop app if you no longer need it. Updates to these terms will be posted on this page with a revised date.</p>
+  </section>
+  <section id="rights">
+    <h2>Your rights and support</h2>
+    <p>Nothing in these terms limits any consumer rights or remedies that the law says cannot be waived. Visit <a href={`${base}support/`}>PocketDesk Support</a> for help with the service or questions about these terms.</p>
+  </section>
+</TrustLayout>
