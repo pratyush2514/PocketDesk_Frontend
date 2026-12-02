@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/download/:platform(win|mac|linux|linux-arm64)",
+      "destination": "https://relay.pocketdesk.fyi/download/:platform",
+      "permanent": false
+    }
+  ]
+}
