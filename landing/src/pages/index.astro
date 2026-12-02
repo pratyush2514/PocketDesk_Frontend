@@ -1,0 +1,298 @@
+---
+import '../styles/site.css';
+import ChatDemo from '../components/ChatDemo.astro';
+import Icon from '../components/Icon.astro';
+
+const base = import.meta.env.BASE_URL;
+const bot = 'https://t.me/PocketDeskAppBot';
+const description = 'Find files, stream videos, and check your PC from Telegram.';
+
+function httpsUrl(value: string | undefined) {
+  if (!value) return undefined;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password ? url : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+const checkout = httpsUrl(import.meta.env.PUBLIC_POCKETDESK_CHECKOUT_URL);
+const support = httpsUrl(import.meta.env.PUBLIC_POCKETDESK_SUPPORT_URL);
+const privacy = httpsUrl(import.meta.env.PUBLIC_POCKETDESK_PRIVACY_URL);
+const terms = httpsUrl(import.meta.env.PUBLIC_POCKETDESK_TERMS_URL);
+const downloadOrigin = import.meta.env.DEV
+  ? ''
+  : httpsUrl(import.meta.env.PUBLIC_POCKETDESK_DOWNLOAD_ORIGIN)?.origin ?? 'https://pocketdesk.fyi';
+
+const platforms = [
+  { name: 'macOS', icon: 'apple', route: 'mac' },
+  { name: 'Windows', icon: 'windows', route: 'win' },
+  { name: 'Linux x64', icon: 'linux', route: 'linux' },
+  { name: 'Linux ARM64', icon: 'linux', route: 'linux-arm64' },
+] as const;
+const installer = (route: string) => `${downloadOrigin}/download/${route}`;
+
+const facts = [
+  { id: 'private-search', title: 'Local search', detail: 'Search runs on your computer.', icon: 'search' },
+  { id: 'encrypted-files', title: 'Encrypted links', detail: 'Large files are encrypted before upload.', icon: 'lock' },
+  { id: 'phone-access', title: 'Already on your phone', detail: 'Use the Telegram app you have.', icon: 'telegram' },
+  { id: 'works-away', title: 'Works away from home', detail: 'No port forwarding required.', icon: 'globe' },
+] as const;
+
+const scenarios = [
+  { title: 'Retrieve a forgotten file', typical: 'Email it to yourself ahead of time or ask someone at home.', message: '/send budget.pdf', result: 'Open the file on your phone.' },
+  { title: 'Use your computer from a phone', typical: 'Pinch and zoom around a full desktop to find what you need.', message: '', result: 'Get files and results in a chat sized for your phone.' },
+  { title: 'Watch a video from your computer', typical: 'Copy it by USB or upload it to cloud storage first.', message: 'stream movie.mp4', result: 'Tap play in Telegram and skip to any scene.' },
+  { title: 'Check on a long-running task', typical: 'Reconnect to your desktop just to see if the export finished.', message: 'tail export.log', result: 'Read the latest lines in chat.' },
+] as const;
+
+const questions = [
+  { id: 'awake-question', title: 'Does my computer need to be on?', answer: 'Yes. Keep your computer awake, online, and running PocketDesk. If it reports going to sleep, the bot can tell you.' },
+  { id: 'privacy-question', title: 'What does Telegram see?', answer: 'Telegram handles ordinary chat messages and files. Protected large-file links point to encrypted files. Anyone with the full link can open the file until it expires.' },
+  { id: 'trial-question', title: 'When does my free trial start?', answer: 'Your seven days of remote access through Telegram start when you first pair your computer. Unlinking or switching Telegram accounts keeps the original trial end date.' },
+  { id: 'devices-question', title: 'Can I switch computers?', answer: 'Yes. Pair the other computer to move your chat. Each computer has its own trial and Pro activation. A Telegram account can connect to one computer at a time.' },
+] as const;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#282829" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="PocketDesk | Your desktop. One message away." />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href={`${base}pocketdesk.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}pocketdesk.png`} />
+    <title>PocketDesk | Your desktop. One message away.</title>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <nav class="container nav" aria-label="Main navigation">
+        <a class="brand" href="#top"><img src={`${base}pocketdesk.svg`} width="34" height="34" alt="" />PocketDesk</a>
+        <div class="nav-links">
+          <a href="#features">Features</a><a href="#setup">Setup</a><a href="#pricing">Pricing</a><a href="#questions">FAQ</a>
+        </div>
+        <a class="button nav-download" href="#download" data-open-downloads>Download</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="container hero" aria-labelledby="hero-title">
+        <div class="intro-copy">
+          <h1 id="hero-title">Your desktop, one message away.</h1>
+          <p>{description}</p>
+          <div class="action-row">
+            <a class="button" href="#download" data-download-cta><Icon name="download" size={18} /><span>Choose a download</span></a>
+            <a class="button quiet" href={bot}><Icon name="telegram" size={18} />Open Telegram</a>
+          </div>
+          <nav class="platforms" id="download" aria-label="Desktop installers">
+            {platforms.map((platform) => (
+              <a class="platform" href={installer(platform.route)} data-installer={platform.route} aria-label={`Download for ${platform.name}`}>
+                <Icon name={platform.icon} size={16} />{platform.name}
+              </a>
+            ))}
+          </nav>
+        </div>
+        <ChatDemo />
+      </section>
+
+      <section class="trust" id="security" aria-labelledby="trust-title">
+        <div class="container trust-inner">
+          <h2 class="visually-hidden" id="trust-title">How PocketDesk works</h2>
+          {facts.map(({ id, title, detail, icon }) => <div id={id}><Icon name={icon} size={20} /><strong>{title}</strong><p>{detail}</p></div>)}
+        </div>
+      </section>
+
+      <section class="container section comparison" aria-labelledby="comparison-title">
+        <h2 class="section-head" id="comparison-title">The typical way vs. the PocketDesk way</h2>
+        <div class="comparison-grid">
+          <div class="comparison-labels" aria-hidden="true">
+            <strong>The typical way</strong>
+            <strong><Icon name="telegram" size={17} />The PocketDesk way</strong>
+          </div>
+          {scenarios.map(({ title, typical, message, result }) => (
+            <div class="comparison-row">
+              <h3>{title}</h3>
+              <p class="typical-way"><span class="visually-hidden">The typical way. </span>{typical}</p>
+              <p class="pocketdesk-way">
+                <span class="visually-hidden">The PocketDesk way. </span>
+                {message && <code>{message}</code>}
+                {result}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="container section" id="features" aria-labelledby="features-title">
+        <h2 class="section-head" id="features-title">What you can do from chat</h2>
+        <div class="features-grid">
+          <article class="feature search-tile" data-feature-flow>
+            <div><h3>Find the file you forgot</h3><p>Search with a filename or a few words you remember.</p></div>
+            <div class="file-example" aria-label="Example file result">
+              <div class="mini-title"><span class="traffic-lights" aria-hidden="true"></span><span>Search results</span></div>
+              <p class="example-request" data-flow-step="request"><Icon name="search" size={16} /> workshop schedule</p>
+              <div class="example-result" data-flow-step="response"><Icon name="file" size={21} /><div><strong>Workshop schedule.pdf</strong><small>Documents</small></div></div>
+            </div>
+          </article>
+
+          <article class="feature video-tile" data-feature-flow>
+            <div><h3>Stream your videos</h3><p>Watch from your phone and skip to the part you want.</p></div>
+            <figure class="player">
+              <div class="player-preview">
+                <img src={`${base}media/player.webp`} alt="PocketDesk video player with a seek bar and playback controls" width="1260" height="840" loading="lazy" decoding="async" />
+                <span class="playback-track" aria-hidden="true"><span></span></span>
+              </div>
+            </figure>
+          </article>
+
+          <article class="feature transfer-tile" data-feature-flow>
+            <div><h3>Share files over 50 MB</h3><p>Get an encrypted, expiring download link in Telegram.</p></div>
+            <div class="share-demo" aria-label="Example large-file reply">
+              <p class="message sent" data-flow-step="request">Send me the site photos</p>
+              <div class="message received" data-flow-step="response">
+                <div class="attachment"><span class="lock-confirmation" data-flow-step="detail"><Icon name="lock" size={20} /></span><div><strong>Site photos.zip</strong><small>840 MB · Protected download</small></div></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature control-tile" data-feature-flow>
+            <div><h3>Read your clipboard</h3><p>Get text you copied on your computer.</p></div>
+            <div class="compact-demo" aria-label="Example clipboard request">
+              <Icon name="clipboard" size={25} /><code data-flow-step="request">/clipboard</code><p data-flow-step="response">Meet at the north entrance.</p>
+            </div>
+          </article>
+
+          <article class="feature power-tile" data-feature-flow>
+            <div><h3>See when it’s asleep</h3><p>PocketDesk can tell you when your computer reports that it’s asleep.</p></div>
+            <div class="power-demo" aria-label="Example device status">
+              <code data-flow-step="request">/ping</code>
+              <div class="pc-status" data-flow-step="response"><Icon name="moon" size={30} /><span><strong>Your PC is asleep</strong><small>Try again when it’s awake.</small></span></div>
+            </div>
+          </article>
+
+          <article class="feature log-tile" data-feature-flow>
+            <div><h3>Check how a job finished</h3><p>Read the latest lines of a log from chat.</p></div>
+            <div class="log-demo" aria-label="Example log output"><span><Icon name="terminal" size={16} />export.log</span><code><span data-flow-step="line">Rendering preview</span><span data-flow-step="line">Render complete</span><span data-flow-step="line">Saved to Exports</span></code></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="container section setup" id="setup" aria-labelledby="setup-title">
+        <h2 class="section-head" id="setup-title">From desktop to chat</h2>
+        <ol class="setup-steps">
+          <li><div><h3>Install PocketDesk</h3><p>Download and open the desktop app.</p></div></li>
+          <li><div><h3>Scan your QR code</h3><p>Use your phone, then tap Start in Telegram.</p></div></li>
+          <li><div><h3>Send a message</h3><p>Try “Send me the venue brief.”</p></div></li>
+        </ol>
+        <figure class="pairing">
+          <div class="pairing-preview">
+            <div class="pairing-copy">
+              <img src={`${base}pocketdesk.svg`} width="36" height="36" alt="" />
+              <h3>Set up PocketDesk</h3>
+              <p>Scan to open the setup guide on your phone. You’ll find your personal pairing code in the desktop app.</p>
+              <a href={`${base}connect/`}>Open the setup guide</a>
+            </div>
+            <a class="setup-code" href={`${base}connect/`} aria-label="Open the PocketDesk setup guide">
+              <img src={`${base}media/connect-qr.png`} alt="" width="256" height="256" loading="lazy" decoding="async" />
+            </a>
+          </div>
+          <figcaption>Scan for setup help</figcaption>
+        </figure>
+      </section>
+
+      <section class="container section pricing" id="pricing" aria-labelledby="pricing-title">
+        <h2 class="section-head" id="pricing-title">Simple, transparent pricing</h2>
+        <article class="plan">
+          <div>
+            <h3>PocketDesk Pro</h3>
+            <div class="price"><strong>$19</strong> <span>once per computer</span></div>
+            <p class="trial-note">The seven-day trial covers remote access through Telegram.</p>
+            {checkout ? <a href={checkout.href} class="button">Get PocketDesk Pro</a> : <a href="#download" data-open-downloads class="button">Download for free</a>}
+            <p class="purchase-note">{checkout ? 'Send /upgrade in Telegram for your device reference.' : 'Pro purchases aren’t open yet.'}</p>
+          </div>
+          <ul>
+            <li>Lifetime remote access</li>
+            <li>Video streaming from your computer</li>
+            <li>Local search and file retrieval</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="container section faq" id="questions" aria-labelledby="faq-title">
+        <h2 class="section-head" id="faq-title">Before you connect</h2>
+        <div class="faq-list">
+          {questions.map(({ id, title, answer }) => (
+            <details id={id}>
+              <summary><span>{title}</span><Icon name="chevron" size={18} /></summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <div class="footer-grid">
+        <a class="brand" href="#top"><img src={`${base}pocketdesk.svg`} width="30" height="30" alt="" />PocketDesk</a>
+        <div><strong>Product</strong><a href="#features">Features</a><a href="#setup">Setup</a><a href="#download" data-open-downloads>Download</a><a href="#pricing">Pricing</a></div>
+        <div><strong>Privacy</strong><a href="#private-search">Local search</a><a href="#encrypted-files">Encrypted links</a>{privacy ? <a href={privacy.href}>Privacy policy</a> : <a href="#privacy-question">File privacy</a>}{terms && <a href={terms.href}>Terms</a>}</div>
+        <div><strong>Support</strong><a href="#questions">Help &amp; FAQ</a>{support && <a href={support.href}>Contact support</a>}<a href={bot}>Telegram bot</a></div>
+      </div>
+      <div class="footer-base"><span>Crafted by Pratyush</span><span>© 2026 PocketDesk</span></div>
+    </footer>
+
+    <script>
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const featureObserver = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.closest('[data-feature-flow]')?.setAttribute('data-flow-playing', '');
+            featureObserver.unobserve(entry.target);
+          }
+        }, { rootMargin: '0px 0px 24px', threshold: 0.05 });
+        for (const feature of document.querySelectorAll('[data-feature-flow]')) {
+          if (feature.lastElementChild) featureObserver.observe(feature.lastElementChild);
+        }
+      }
+
+      const { platform, userAgent, maxTouchPoints } = navigator;
+      const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(userAgent) || (platform === 'MacIntel' && maxTouchPoints > 1);
+      const system = platform || userAgent;
+      const target = mobile ? undefined
+        : /Win/i.test(system) ? { name: 'Windows', route: 'win' }
+        : /Mac/i.test(system) ? { name: 'macOS', route: 'mac' }
+        : /Linux/i.test(system) ? {
+          name: 'Linux',
+          route: /aarch64|arm64/i.test(platform) ? 'linux-arm64'
+            : /x86_64|amd64/i.test(platform) ? 'linux'
+            : /aarch64|arm64/i.test(userAgent) ? 'linux-arm64'
+            : /x86_64|amd64/i.test(userAgent) ? 'linux' : undefined,
+        }
+        : undefined;
+      const primary = document.querySelector<HTMLAnchorElement>('[data-download-cta]');
+      const label = primary?.querySelector('span');
+      const preferred = target?.route && document.querySelector<HTMLAnchorElement>(`[data-installer="${target.route}"]`);
+      if (primary && label && target && preferred) {
+        label.textContent = `Download for ${target.name}`;
+        primary.href = preferred.href;
+      }
+      const choices = document.querySelector<HTMLElement>('#download');
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-open-downloads], [data-download-cta]')) {
+        link.addEventListener('click', (event) => {
+          if (!choices || link.hash !== '#download' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          if (location.hash !== '#download') history.pushState(null, '', '#download');
+          choices.scrollIntoView({ block: 'nearest' });
+          const installer = preferred || choices.querySelector('a');
+          installer?.focus({ preventScroll: true });
+        });
+      }
+    </script>
+  </body>
+</html>

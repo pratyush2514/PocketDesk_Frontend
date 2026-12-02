@@ -1,0 +1,80 @@
+---
+import '../styles/site.css';
+import Icon from '../components/Icon.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#282829" />
+    <meta name="description" content="Install PocketDesk on your computer and link it to Telegram from your phone." />
+    <link rel="icon" href={`${base}pocketdesk.svg`} type="image/svg+xml" />
+    <title>Connect PocketDesk to Telegram</title>
+  </head>
+  <body>
+    <main class="container connect">
+      <a class="brand" href={base}><img src={`${base}pocketdesk.svg`} width="32" height="32" alt="" />PocketDesk</a>
+
+      <header class="connect-intro">
+        <h1>Your phone made it.</h1>
+        <p>Next, get PocketDesk running on your computer and link it to Telegram.</p>
+      </header>
+
+      <div class="connect-options" aria-label="Choose where to start">
+        <details name="connect-intent" open>
+          <summary><Icon name="download" size={20} /><span>I need the desktop app</span><Icon name="chevron" size={16} /></summary>
+          <div class="connect-option">
+            <p>Open the download page on the computer you want to connect. You can share the link from your phone.</p>
+            <div class="connect-actions">
+              <a class="button" href={`${base}#download`} data-install-link>Go to downloads</a>
+              <button class="button quiet" type="button" data-share-link hidden>Share download link</button>
+            </div>
+            <p class="connect-status" data-share-status role="status"></p>
+          </div>
+        </details>
+        <details name="connect-intent">
+          <summary><Icon name="telegram" size={20} /><span>I have PocketDesk open</span><Icon name="chevron" size={16} /></summary>
+          <div class="connect-option">
+            <ol>
+              <li>Find the pairing QR code in PocketDesk on your computer.</li>
+              <li>Scan it with your phone, then tap <strong>Start</strong> in Telegram.</li>
+              <li>Try your first request. <span class="connect-message">Send me the venue brief</span></li>
+            </ol>
+          </div>
+        </details>
+      </div>
+      <a class="connect-demo" href={`${base}#demo`}>See what PocketDesk can do</a>
+    </main>
+
+    <script>
+      const link = document.querySelector<HTMLAnchorElement>('[data-install-link]');
+      const share = document.querySelector<HTMLButtonElement>('[data-share-link]');
+      const status = document.querySelector<HTMLElement>('[data-share-status]');
+      const canShare = typeof navigator.share === 'function';
+      const canCopy = typeof navigator.clipboard?.writeText === 'function';
+
+      if (link && share && status && (canShare || canCopy)) {
+        share.hidden = false;
+        share.textContent = canShare ? 'Share download link' : 'Copy download link';
+        share.addEventListener('click', async () => {
+          status.textContent = '';
+          try {
+            if (canShare) {
+              await navigator.share({ title: 'Download PocketDesk', url: link.href });
+            } else {
+              await navigator.clipboard.writeText(link.href);
+              status.textContent = 'Link copied. Send it to your computer to install PocketDesk.';
+            }
+          } catch (error) {
+            if (error instanceof DOMException && error.name === 'AbortError') return;
+            status.textContent = 'Open the download page to share its address.';
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

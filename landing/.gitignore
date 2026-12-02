@@ -1,0 +1,26 @@
+# Dependencies and generated output
+node_modules/
+/.astro/
+/dist/
+/coverage/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Hallmark working files
+/.hallmark/*
+!/.hallmark/brand-spec.md
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+/references
+/agents
+/scripts
+.md
+
+SKILL.md

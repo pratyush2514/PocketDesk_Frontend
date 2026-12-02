@@ -1,0 +1,161 @@
+---
+import Icon from './Icon.astro';
+
+const base = import.meta.env.BASE_URL;
+const examples = [
+  { id: 'files', label: 'Find a file', location: 'Downloads', request: 'Send me the venue brief from Downloads', title: 'Venue brief.pdf', detail: 'Original PDF', reply: 'Found in Downloads.', source: ['Site photos.zip', 'Venue brief.pdf', 'Workshop schedule.pdf'] },
+  { id: 'video', label: 'Stream video', location: 'Videos', request: 'Stream Coastline at dusk', title: 'Coastline at dusk', detail: 'PocketDesk player', reply: 'Found your video.', source: ['Harbor timelapse.mp4', 'Coastline at dusk.mp4', 'Workshop recap.mp4'] },
+  { id: 'clipboard', label: 'Copy text', location: 'Clipboard', request: 'Copy “Meet at the north entrance” to clipboard', title: 'Copied to desktop', detail: 'Clipboard', reply: 'Meet at the north entrance', source: ['Meet at the north entrance'] },
+  { id: 'log', label: 'Check a log', location: 'Exports', request: 'Show the last 3 lines of export.log', title: 'export.log', detail: 'Last 3 lines', reply: 'Render complete. Saved to Exports.', source: ['export.log', 'render-settings.json', 'Final cut.mp4'], lines: ['Rendering preview', 'Render complete', 'Saved to Exports'] },
+] as const;
+---
+
+<div class="demo" id="demo" data-demo>
+  <div class="demo-controls" data-controls hidden role="group" aria-label="Try a Telegram request">
+    {examples.map((item, index) => (
+      <button type="button" data-example aria-controls={`example-${item.id}`} aria-pressed={index === 0 ? 'true' : 'false'}>{item.label}</button>
+    ))}
+    <button class="demo-autoplay" type="button" data-autoplay hidden aria-label="Pause automatic demos">
+      <span data-autoplay-pause><Icon name="pause" size={17} /></span>
+      <span data-autoplay-play hidden><Icon name="play" size={17} /></span>
+    </button>
+  </div>
+
+  <div class="stage">
+    <img class="stage-wallpaper" src={`${base}media/coastline.webp`} alt="" width="1000" height="562" fetchpriority="high" />
+    <div class="demo-views" data-demo-views aria-live="off">
+      {examples.map((item, index) => (
+        <div class="demo-view" id={`example-${item.id}`} data-panel hidden={index !== 0}>
+          <div class="workspace" role="group" aria-label={`Example ${item.location.toLowerCase()} on the computer`}>
+            <div class="workspace-bar"><span aria-hidden="true" class="workspace-lights"><i></i><i></i><i></i></span><span>Desktop preview</span></div>
+            <div class="workspace-sidebar">
+              <span class="workspace-brand"><img src={`${base}pocketdesk.svg`} width="22" height="22" alt="" /> PocketDesk</span>
+              {examples.map((entry) => (
+                <span class:list={['workspace-location', { 'is-location': entry.id === item.id }]}>{entry.location}</span>
+              ))}
+            </div>
+            <div class="workspace-body">
+              <div class="workspace-top"><span>On your computer</span><strong>{item.location}</strong></div>
+              <ul class="source-list">
+                {item.source.map((line, lineIndex) => (
+                  <li class:list={{ 'source-match': lineIndex === (item.id === 'clipboard' || item.id === 'log' ? 0 : 1) }}><Icon name={item.id === 'video' ? 'video' : item.id === 'clipboard' ? 'clipboard' : item.id === 'log' ? 'terminal' : 'file'} size={16} /><span>{line}</span></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div class="demo-connection" aria-hidden="true"><img src={`${base}pocketdesk.svg`} width="40" height="40" alt="" /></div>
+          <section class="chat" aria-label="Example Telegram conversation">
+            <div class="chat-top">
+              <Icon name="telegram" size={22} />
+              <div><strong>PocketDesk</strong><span>Telegram chat</span></div>
+            </div>
+            <div class="chat-body">
+              <p class="message sent" data-flow-step="request">{item.request}</p>
+              <div class="message received" data-flow-step="response">
+                <div class="attachment"><Icon name={item.id === 'video' ? 'video' : item.id === 'clipboard' ? 'clipboard' : item.id === 'log' ? 'terminal' : 'file'} size={23} /><div><strong>{item.title}</strong><small>{item.detail}</small></div></div>
+                {item.id === 'video' ? (
+                  <div class="chat-playback" aria-label="Sample video playback">
+                    <img src={`${base}media/coastline.webp`} width="1000" height="562" alt="Coastline at dusk" />
+                    <span class="playback-track" aria-hidden="true"><span></span></span>
+                  </div>
+                ) : item.id === 'log' ? (
+                  <code class="chat-log" aria-label="Sample log output">{item.lines.map((line) => <span data-flow-step="line">{line}</span>)}</code>
+                ) : <p data-flow-step="detail">{item.reply}</p>}
+              </div>
+            </div>
+          </section>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  const demo = document.querySelector<HTMLElement>('[data-demo]');
+  const controls = demo?.querySelector<HTMLElement>('[data-controls]');
+  const views = demo?.querySelector<HTMLElement>('[data-demo-views]');
+  const stage = demo?.querySelector<HTMLElement>('.stage');
+  const toggle = controls?.querySelector<HTMLButtonElement>('[data-autoplay]');
+
+  if (demo && controls && views && stage && toggle) {
+    const demoViews = views;
+    const autoplayButton = toggle;
+    const buttons = [...controls.querySelectorAll<HTMLButtonElement>('[data-example]')];
+    const panels = [...demo.querySelectorAll<HTMLElement>('[data-panel]')];
+    const pauseIcon = toggle.querySelector<HTMLElement>('[data-autoplay-pause]');
+    const playIcon = toggle.querySelector<HTMLElement>('[data-autoplay-play]');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const supportsObservation = 'IntersectionObserver' in window;
+    const demoInterval = 6500;
+    let active = 0;
+    let inView = false;
+    let played = false;
+    let autoplay = !reducedMotion.matches;
+    let timer: number | undefined;
+
+    function showExample(index: number, manuallySelected = false) {
+      demoViews.setAttribute('aria-live', manuallySelected ? 'polite' : 'off');
+      active = index;
+      for (const [position, panel] of panels.entries()) {
+        panel.removeAttribute('data-flow-playing');
+        panel.hidden = index !== position;
+        buttons[position].setAttribute('aria-pressed', String(index === position));
+      }
+      if (!reducedMotion.matches && (inView || manuallySelected)) {
+        const panel = panels[index];
+        // Commit the reset so pressing the selected demo replays its steps.
+        void panel.offsetWidth;
+        panel.setAttribute('data-flow-playing', '');
+        played = true;
+      }
+    }
+
+    function schedule() {
+      window.clearTimeout(timer);
+      if (!autoplay || !inView || document.hidden) return;
+      timer = window.setTimeout(() => {
+        showExample((active + 1) % panels.length);
+        schedule();
+      }, demoInterval);
+    }
+
+    function syncControls() {
+      autoplayButton.hidden = reducedMotion.matches || !supportsObservation;
+      autoplayButton.setAttribute('aria-label', autoplay ? 'Pause automatic demos' : 'Play automatic demos');
+      if (pauseIcon) pauseIcon.hidden = !autoplay;
+      if (playIcon) playIcon.hidden = autoplay;
+      schedule();
+    }
+
+    for (const [index, button] of buttons.entries()) {
+      button.addEventListener('click', () => {
+        autoplay = false;
+        showExample(index, true);
+        syncControls();
+      });
+    }
+    toggle.addEventListener('click', () => {
+      autoplay = !autoplay;
+      if (autoplay) showExample(active);
+      else panels[active].removeAttribute('data-flow-playing');
+      syncControls();
+    });
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) {
+        autoplay = false;
+        for (const panel of panels) panel.removeAttribute('data-flow-playing');
+      }
+      syncControls();
+    });
+    if (supportsObservation) {
+      new IntersectionObserver(([entry]) => {
+        inView = entry.intersectionRatio >= .2;
+        if (inView && !played && autoplay) showExample(active);
+        schedule();
+      }, { threshold: .2 }).observe(stage);
+    }
+    document.addEventListener('visibilitychange', schedule);
+    controls.hidden = false;
+    syncControls();
+  }
+</script>
