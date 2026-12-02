@@ -20,15 +20,18 @@ const base = import.meta.env.BASE_URL;
       <a class="brand" href={base}><img src={`${base}pocketdesk.svg`} width="32" height="32" alt="" />PocketDesk</a>
 
       <header class="connect-intro">
-        <h1>Your phone made it.</h1>
-        <p>Next, get PocketDesk running on your computer and link it to Telegram.</p>
+        <h1>Your phone did its part.</h1>
+        <p>Install PocketDesk on your computer, then pair it with Telegram on your phone.</p>
       </header>
 
       <section class="connect-options" aria-label="Choose where to start">
         <details name="connect-intent" open>
-          <summary><Icon name="download" size={20} /><span>I need the desktop app</span><Icon name="chevron" size={16} /></summary>
+          <summary><span>I need the desktop app</span><Icon name="chevron" size={16} /></summary>
           <div class="connect-option">
-            <p>Open the download page on the computer you want to connect. You can share the link from your phone.</p>
+            <ol>
+              <li>Open the downloads page on the computer you want to connect. On your phone? Send yourself the link.</li>
+              <li>Install and open PocketDesk, then choose <strong>I have PocketDesk open</strong> below.</li>
+            </ol>
             <div class="connect-actions">
               <a class="button" href={`${base}#download`} data-install-link>Go to downloads</a>
               <button class="button quiet" type="button" data-share-link hidden>Share download link</button>
@@ -37,12 +40,12 @@ const base = import.meta.env.BASE_URL;
           </div>
         </details>
         <details name="connect-intent">
-          <summary><Icon name="telegram" size={20} /><span>I have PocketDesk open</span><Icon name="chevron" size={16} /></summary>
+          <summary><span>I have PocketDesk open</span><Icon name="chevron" size={16} /></summary>
           <div class="connect-option">
             <ol>
-              <li>Find the pairing QR code in PocketDesk on your computer.</li>
-              <li>Scan it with your phone, then tap <strong>Start</strong> in Telegram.</li>
-              <li>Try your first request. <span class="connect-message">Send me the venue brief</span></li>
+              <li>Find the pairing QR code in the PocketDesk app on your computer.</li>
+              <li>Scan that code with your phone’s camera. Open the Telegram link and tap <strong>Start</strong>.</li>
+              <li>See if your computer is paying attention. Send <code class="connect-message">/ping</code> in the chat.</li>
             </ol>
           </div>
         </details>

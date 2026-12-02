@@ -689,7 +689,7 @@ body {
 .connect-options details[open] { border-color: var(--color-rule-active); background: var(--color-raised); }
 .connect-options summary {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 11px;
   min-height: 56px;
@@ -700,7 +700,6 @@ body {
   font-weight: 650;
 }
 .connect-options summary::-webkit-details-marker { display: none; }
-.connect-options summary svg:first-child { color: var(--color-blue); }
 .connect-options details[open] summary > svg:last-child { transform: rotate(180deg); }
 .connect-option { padding: 0 14px 14px; color: var(--color-ink-2); }
 .connect-option ol { margin: 0; padding-inline-start: 1.3rem; }
