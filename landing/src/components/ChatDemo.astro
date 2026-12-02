@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import coastline from '../../public/media/coastline.webp';
 import Icon from './Icon.astro';
 
 const base = import.meta.env.BASE_URL;
@@ -11,7 +13,7 @@ const examples = [
 ---
 
 <div class="demo" id="demo" data-demo>
-  <div class="demo-controls" data-controls hidden role="group" aria-label="Try a Telegram request">
+  <fieldset class="demo-controls" data-controls hidden aria-label="Try a Telegram request">
     {examples.map((item, index) => (
       <button type="button" data-example aria-controls={`example-${item.id}`} aria-pressed={index === 0 ? 'true' : 'false'}>{item.label}</button>
     ))}
@@ -19,14 +21,21 @@ const examples = [
       <span data-autoplay-pause><Icon name="pause" size={17} /></span>
       <span data-autoplay-play hidden><Icon name="play" size={17} /></span>
     </button>
-  </div>
+  </fieldset>
 
   <div class="stage">
-    <img class="stage-wallpaper" src={`${base}media/coastline.webp`} alt="" width="1000" height="562" fetchpriority="high" />
+    <Image
+      class="stage-wallpaper"
+      src={coastline}
+      alt=""
+      widths={[640, 800, 1000]}
+      sizes="(max-width: 43rem) 640px, (max-width: 1180px) 100vw, 1116px"
+      priority
+    />
     <div class="demo-views" data-demo-views aria-live="off">
       {examples.map((item, index) => (
         <div class="demo-view" id={`example-${item.id}`} data-panel hidden={index !== 0}>
-          <div class="workspace" role="group" aria-label={`Example ${item.location.toLowerCase()} on the computer`}>
+          <section class="workspace" aria-label={`Example ${item.location.toLowerCase()} on the computer`}>
             <div class="workspace-bar"><span aria-hidden="true" class="workspace-lights"><i></i><i></i><i></i></span><span>Desktop preview</span></div>
             <div class="workspace-sidebar">
               <span class="workspace-brand"><img src={`${base}pocketdesk.svg`} width="22" height="22" alt="" /> PocketDesk</span>
@@ -42,7 +51,7 @@ const examples = [
                 ))}
               </ul>
             </div>
-          </div>
+          </section>
           <div class="demo-connection" aria-hidden="true"><img src={`${base}pocketdesk.svg`} width="40" height="40" alt="" /></div>
           <section class="chat" aria-label="Example Telegram conversation">
             <div class="chat-top">
@@ -54,12 +63,12 @@ const examples = [
               <div class="message received" data-flow-step="response">
                 <div class="attachment"><Icon name={item.id === 'video' ? 'video' : item.id === 'clipboard' ? 'clipboard' : item.id === 'log' ? 'terminal' : 'file'} size={23} /><div><strong>{item.title}</strong><small>{item.detail}</small></div></div>
                 {item.id === 'video' ? (
-                  <div class="chat-playback" aria-label="Sample video playback">
-                    <img src={`${base}media/coastline.webp`} width="1000" height="562" alt="Coastline at dusk" />
+                  <div class="chat-playback">
+                    <Image src={coastline} width={480} alt="Sample video preview showing a coastline at dusk" />
                     <span class="playback-track" aria-hidden="true"><span></span></span>
                   </div>
                 ) : item.id === 'log' ? (
-                  <code class="chat-log" aria-label="Sample log output">{item.lines.map((line) => <span data-flow-step="line">{line}</span>)}</code>
+                  <code class="chat-log">{item.lines.map((line) => <span data-flow-step="line">{line}</span>)}</code>
                 ) : <p data-flow-step="detail">{item.reply}</p>}
               </div>
             </div>
@@ -95,6 +104,8 @@ const examples = [
 
     function showExample(index: number, manuallySelected = false) {
       demoViews.setAttribute('aria-live', manuallySelected ? 'polite' : 'off');
+      const panel = panels[index];
+      const restartingAnimation = panel.hasAttribute('data-flow-playing');
       active = index;
       for (const [position, panel] of panels.entries()) {
         panel.removeAttribute('data-flow-playing');
@@ -102,9 +113,8 @@ const examples = [
         buttons[position].setAttribute('aria-pressed', String(index === position));
       }
       if (!reducedMotion.matches && (inView || manuallySelected)) {
-        const panel = panels[index];
-        // Commit the reset so pressing the selected demo replays its steps.
-        void panel.offsetWidth;
+        // Flush layout only when restarting an animation on the same panel.
+        if (restartingAnimation) void panel.offsetWidth;
         panel.setAttribute('data-flow-playing', '');
         played = true;
       }

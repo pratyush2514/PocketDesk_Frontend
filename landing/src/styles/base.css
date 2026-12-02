@@ -60,6 +60,7 @@ svg {
   display: block;
 }
 [hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: Keep hidden controls hidden when component rules set display. */
   display: none !important;
 }
 button,

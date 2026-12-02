@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import player from '../../public/media/player.webp';
 import '../styles/site.css';
 import ChatDemo from '../components/ChatDemo.astro';
 import Icon from '../components/Icon.astro';
@@ -134,7 +136,7 @@ const questions = [
         <div class="features-grid">
           <article class="feature search-tile" data-feature-flow>
             <div><h3>Find the file you forgot</h3><p>Search with a filename or a few words you remember.</p></div>
-            <div class="file-example" aria-label="Example file result">
+            <div class="file-example">
               <div class="mini-title"><span class="traffic-lights" aria-hidden="true"></span><span>Search results</span></div>
               <p class="example-request" data-flow-step="request"><Icon name="search" size={16} /> workshop schedule</p>
               <div class="example-result" data-flow-step="response"><Icon name="file" size={21} /><div><strong>Workshop schedule.pdf</strong><small>Documents</small></div></div>
@@ -145,7 +147,12 @@ const questions = [
             <div><h3>Stream your videos</h3><p>Watch from your phone and skip to the part you want.</p></div>
             <figure class="player">
               <div class="player-preview">
-                <img src={`${base}media/player.webp`} alt="PocketDesk video player with a seek bar and playback controls" width="1260" height="840" loading="lazy" decoding="async" />
+                <Image
+                  src={player}
+                  alt="PocketDesk video player with a seek bar and playback controls"
+                  widths={[480, 768, 1260]}
+                  sizes="(max-width: 43rem) 86vw, 450px"
+                />
                 <span class="playback-track" aria-hidden="true"><span></span></span>
               </div>
             </figure>
@@ -153,7 +160,7 @@ const questions = [
 
           <article class="feature transfer-tile" data-feature-flow>
             <div><h3>Share files over 50 MB</h3><p>Get an encrypted, expiring download link in Telegram.</p></div>
-            <div class="share-demo" aria-label="Example large-file reply">
+            <div class="share-demo">
               <p class="message sent" data-flow-step="request">Send me the site photos</p>
               <div class="message received" data-flow-step="response">
                 <div class="attachment"><span class="lock-confirmation" data-flow-step="detail"><Icon name="lock" size={20} /></span><div><strong>Site photos.zip</strong><small>840 MB · Protected download</small></div></div>
@@ -163,14 +170,14 @@ const questions = [
 
           <article class="feature control-tile" data-feature-flow>
             <div><h3>Read your clipboard</h3><p>Get text you copied on your computer.</p></div>
-            <div class="compact-demo" aria-label="Example clipboard request">
+            <div class="compact-demo">
               <Icon name="clipboard" size={25} /><code data-flow-step="request">/clipboard</code><p data-flow-step="response">Meet at the north entrance.</p>
             </div>
           </article>
 
           <article class="feature power-tile" data-feature-flow>
             <div><h3>See when it’s asleep</h3><p>PocketDesk can tell you when your computer reports that it’s asleep.</p></div>
-            <div class="power-demo" aria-label="Example device status">
+            <div class="power-demo">
               <code data-flow-step="request">/ping</code>
               <div class="pc-status" data-flow-step="response"><Icon name="moon" size={30} /><span><strong>Your PC is asleep</strong><small>Try again when it’s awake.</small></span></div>
             </div>
@@ -178,7 +185,7 @@ const questions = [
 
           <article class="feature log-tile" data-feature-flow>
             <div><h3>Check how a job finished</h3><p>Read the latest lines of a log from chat.</p></div>
-            <div class="log-demo" aria-label="Example log output"><span><Icon name="terminal" size={16} />export.log</span><code><span data-flow-step="line">Rendering preview</span><span data-flow-step="line">Render complete</span><span data-flow-step="line">Saved to Exports</span></code></div>
+            <div class="log-demo"><span><Icon name="terminal" size={16} />export.log</span><code><span data-flow-step="line">Rendering preview</span><span data-flow-step="line">Render complete</span><span data-flow-step="line">Saved to Exports</span></code></div>
           </article>
         </div>
       </section>
@@ -191,18 +198,13 @@ const questions = [
           <li><div><h3>Send a message</h3><p>Try “Send me the venue brief.”</p></div></li>
         </ol>
         <figure class="pairing">
-          <div class="pairing-preview">
-            <div class="pairing-copy">
-              <img src={`${base}pocketdesk.svg`} width="36" height="36" alt="" />
-              <h3>Set up PocketDesk</h3>
-              <p>Scan to open the setup guide on your phone. You’ll find your personal pairing code in the desktop app.</p>
-              <a href={`${base}connect/`}>Open the setup guide</a>
-            </div>
-            <a class="setup-code" href={`${base}connect/`} aria-label="Open the PocketDesk setup guide">
-              <img src={`${base}media/connect-qr.png`} alt="" width="256" height="256" loading="lazy" decoding="async" />
+          <div class="pairing-shot">
+            <img src={`${base}media/pairing.webp`} alt="PocketDesk desktop setup window showing how to connect to Telegram" width="1560" height="950" loading="lazy" decoding="async" />
+            <a class="setup-code" href={`${base}connect/`}>
+              <img src={`${base}media/connect-qr.png`} alt="Open the PocketDesk setup guide" width="256" height="256" loading="lazy" decoding="async" />
             </a>
           </div>
-          <figcaption>Scan for setup help</figcaption>
+          <figcaption>PocketDesk creates a fresh pairing code on your computer.</figcaption>
         </figure>
       </section>
 
