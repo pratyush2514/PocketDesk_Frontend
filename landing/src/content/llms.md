@@ -11,6 +11,7 @@ Free and Pro both work over Wi-Fi or mobile data. Pro offers larger files throug
 - [PocketDesk](https://www.pocketdesk.fyi/): Product overview and interactive demo.
 - [Download PocketDesk](https://www.pocketdesk.fyi/download/): Windows, Apple silicon and Intel Macs, Linux x64, and Linux ARM64 downloads.
 - [Connect PocketDesk to Telegram](https://www.pocketdesk.fyi/connect/): Installation, QR pairing, and first connection check.
+- [Access your computer’s files from Telegram](https://www.pocketdesk.fyi/remote-file-access/): Search and download walkthrough, file size limits, and offline access.
 - [PocketDesk on Telegram](https://t.me/PocketDeskAppBot): The official bot. Pair in the desktop app before requesting files.
 
 ## Features and plans

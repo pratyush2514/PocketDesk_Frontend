@@ -13,9 +13,9 @@ import { downloadPage } from '../lib/downloads';
 import { base, bot, checkout, contact } from '../lib/site';
 import '../styles/download.css';
 
-const title = 'PocketDesk | Access Your Computer’s Files from Telegram';
-const description = 'Find files, watch videos, and check on your computer from Telegram, over Wi-Fi or mobile data.';
-const seoDescription = 'Search and download files, stream videos, and check your computer from Telegram. Download PocketDesk for Windows, macOS, or Linux and start free.';
+const title = 'PocketDesk | Remote File Access from Telegram';
+const description = 'PocketDesk lets you find and download files from your Windows, Mac, or Linux computer using Telegram on your phone. You can also stream videos and check whether your computer is online.';
+const seoDescription = 'Use PocketDesk to search and download files from your Windows, Mac, or Linux computer in Telegram. Stream videos, check computer status, and start free.';
 const site = Astro.site;
 if (!site) throw new Error('Set the Astro site URL before building the PocketDesk homepage.');
 const structuredData = {
@@ -27,6 +27,7 @@ const structuredData = {
       name: 'PocketDesk',
       url: site.href,
       inLanguage: 'en',
+      mainEntity: { '@id': new URL('#app', site).href },
     },
     {
       '@type': 'SoftwareApplication',
@@ -37,6 +38,12 @@ const structuredData = {
       operatingSystem: ['Windows', 'macOS', 'Linux'],
       applicationCategory: 'UtilitiesApplication',
       installUrl: new URL(downloadPage, site).href,
+      featureList: [
+        'Search selected folders by file name or document contents',
+        'Receive files from your computer in Telegram',
+        'Stream videos from your computer',
+        'Check computer status from Telegram',
+      ],
       image: new URL(`${base}pocketdesk-social.jpg`, site).href,
       offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
     },
@@ -87,7 +94,7 @@ const questions = [
       <section class="container hero" aria-labelledby="hero-title">
         <div class="intro-copy">
           <a class="desktop-platforms" href={downloadPage} aria-label="Downloads for Windows, macOS, and Linux"><span><Icon name="windows" size={15} />Windows</span><span><Icon name="apple" size={15} />macOS</span><span><Icon name="linux" size={15} />Linux</span></a>
-          <h1 id="hero-title">Your computer, a Telegram message away.</h1>
+          <h1 id="hero-title">Access your computer’s files from Telegram.</h1>
           <p>{description}</p>
           <div class="action-row">
             <DownloadAction />
@@ -194,7 +201,7 @@ const questions = [
               <img src={`${base}media/connect-qr.png`} alt="Open the PocketDesk setup guide" width="256" height="256" loading="lazy" decoding="async" />
             </a>
           </div>
-        <figcaption>Open the <a href={`${base}connect/`}>setup guide</a> for step-by-step help.</figcaption>
+          <figcaption>Open the <a href={`${base}connect/`}>setup guide</a> to pair your computer, or see <a href={`${base}remote-file-access/`}>how to find and download a file from Telegram</a>.</figcaption>
         </figure>
       </section>
 

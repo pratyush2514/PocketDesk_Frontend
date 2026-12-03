@@ -1,0 +1,43 @@
+---
+import TrustLayout from '../layouts/TrustLayout.astro';
+import { downloadPage } from '../lib/downloads';
+import { base } from '../lib/site';
+
+const sections = [
+  ['find-a-file', 'Find and download a file'],
+  ['file-limits', 'File size and daily limits'],
+  ['offline', 'When your computer is offline'],
+  ['privacy', 'Where your files go'],
+] as const;
+---
+
+<TrustLayout
+  slug="remote-file-access"
+  title="How to access your computer’s files from Telegram"
+  description="Use PocketDesk to find and download files from a Windows, Mac, or Linux computer in Telegram on your phone, over Wi-Fi or mobile data."
+  icon="file"
+  sections={sections}
+>
+  <section id="find-a-file">
+    <h2>Find and download a file</h2>
+    <p>If you left a PDF on your computer and remember just a few words from it, PocketDesk can search the folders you’ve allowed and send the file to your phone. For a live search, leave your computer awake, connected to the internet, and running PocketDesk.</p>
+    <ol>
+      <li><a href={downloadPage}>Download PocketDesk</a> on the computer that has the file. Open the app and choose the folders you want to be able to search.</li>
+      <li>Scan the pairing QR code with your phone, tap <strong>Start</strong> in Telegram, and send <code>/ping</code> to check the connection. Follow the <a href={`${base}connect/`}>setup guide</a> if you need help pairing.</li>
+      <li>Ask for the file by name or search for words it contains. For example, send <code>/find workshop schedule</code> to look for a document about a workshop.</li>
+      <li>Select the matching result in Telegram and request the file. Open the attachment or download the file from the link PocketDesk sends you.</li>
+    </ol>
+  </section>
+  <section id="file-limits">
+    <h2>File size and daily limits</h2>
+    <p>PocketDesk Free sends files up to 50 MB in Telegram. You can receive up to five files or video previews per day. Searches and status checks are excluded from that count. PocketDesk Pro can send files up to 2 GB through protected links that expire. If a link expires, ask for the file again. See the <a href={`${base}#pricing`}>Free and Pro plans</a> for details.</p>
+  </section>
+  <section id="offline">
+    <h2>When your computer is offline</h2>
+    <p>If your app shows <strong>Available when PC is off</strong>, choose a folder ahead of time and leave PocketDesk running until the copies are ready. Send <code>/offline</code> in Telegram to see which files are available. If the file hasn’t been copied, you can queue a request for up to seven days and PocketDesk will try again when the computer comes back online.</p>
+  </section>
+  <section id="privacy">
+    <h2>Where your files go</h2>
+    <p>PocketDesk searches the folders you allow on your computer. Attachments are delivered through Telegram. When you choose to make a folder available while the computer is off, PocketDesk saves encrypted copies online. See <a href={`${base}security/`}>how PocketDesk protects files</a> and the <a href={`${base}privacy/`}>privacy policy</a> for details.</p>
+  </section>
+</TrustLayout>

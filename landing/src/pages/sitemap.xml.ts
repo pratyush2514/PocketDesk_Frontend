@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 
-const pages = ['/', '/download/', '/connect/', '/privacy/', '/security/', '/support/', '/terms/'];
+const pages = ['/', '/download/', '/connect/', '/remote-file-access/', '/privacy/', '/security/', '/support/', '/terms/'];
 
 export const GET: APIRoute = ({ site }) => {
   if (!site) throw new Error('Set the Astro site URL before building the sitemap.');

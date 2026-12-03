@@ -999,7 +999,7 @@ body {
 .trust-article { max-width: 69ch; }
 .trust-article :where(section + section) { margin-top: 26px; }
 .trust-article :where(h2) { font-size: clamp(1.3rem, 2.8vw, 1.8rem); }
-.trust-article :where(section p, ul) { margin: 10px 0 0; color: var(--color-ink-2); }
+.trust-article :where(section p, ul, ol) { margin: 10px 0 0; color: var(--color-ink-2); }
 .trust-article :where(a) { color: var(--color-accent); }
 .trust-article :where(li + li) { margin-top: 8px; }
 .policy-date { margin-bottom: 26px; color: var(--color-muted); font-size: var(--text-sm); }
