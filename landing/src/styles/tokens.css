@@ -29,6 +29,11 @@
   --color-accent-ink: #10243b;
   --color-accent-hover: #bbdcff;
   --color-focus: #9dd8ff;
+  --color-brand-surface: #dfe9ae;
+  --color-brand-ink: #232819;
+  --color-brand-hover: #ecf3cb;
+  --color-brand-panel: #30382d;
+  --color-brand-rule: #778360;
   --color-blue: #8acbff;
   --color-selection: #2c3844;
   --color-stage: var(--color-paper-2);

@@ -6,6 +6,7 @@ const sections = [
   ['scope', 'Who and what this covers'],
   ['computer', 'On your computer'],
   ['relay', 'Telegram and the PocketDesk relay'],
+  ['offline', 'Synced files and saved requests'],
   ['website', 'Website and analytics'],
   ['purchases', 'Purchases and support'],
   ['retention', 'How long data is kept'],
@@ -14,7 +15,7 @@ const sections = [
 ---
 
 <TrustLayout slug="privacy" title="Privacy Policy" icon="lock" sections={sections} description="See what stays on your computer, what travels through Telegram, and what you can control.">
-  <p class="policy-date">Updated <time datetime="2026-12-02">December 2, 2026</time></p>
+  <p class="policy-date">Updated <time datetime="2026-12-03">December 3, 2026</time></p>
   <section id="scope">
     <h2>Who and what this covers</h2>
     <p>This policy describes how the PocketDesk project handles information when you use this website, the desktop app, and the hosted Telegram integration. Other services you use with PocketDesk have their own privacy policies. Start at <a href={`${base}support/#contact`}>PocketDesk Support</a> for questions about this policy or your data.</p>
@@ -29,6 +30,11 @@ const sections = [
     <p>The hosted relay handles the bot messages and replies needed to route your request. It uses your Telegram user and chat IDs, profile details supplied by Telegram, a hashed computer identifier, and pairing information to connect your devices and manage plan access. It can log operational events such as connection changes and delivery errors.</p>
     <p>Messages and attachments sent directly in chat are processed by Telegram under its <a href="https://telegram.org/privacy">Privacy Policy</a>. Large downloads use temporary Cloudflare R2 storage for encrypted file bytes. Remote video playback can pass through the PocketDesk relay. See how each path works on the <a href={`${base}security/`}>Security page</a>.</p>
     <p>The hosted relay runs on Fly.io. Hosting, storage, analytics, and messaging providers may process information in countries outside the one where you live. PocketDesk may disclose information when required by law.</p>
+  </section>
+  <section id="offline">
+    <h2>Synced files and saved requests</h2>
+    <p>If you enable folder sync on a supported relay, PocketDesk uploads encrypted copies of files from the folders you choose to Cloudflare R2. The relay keeps a searchable record of synced file names, folders, and upload times so it can find the latest synced copy. It can decrypt a copy to deliver it to the linked Telegram account.</p>
+    <p>If you save a request for later, PocketDesk keeps the search or file request, its Telegram and device identifiers, and its expiry time so it can retry on the right computer. Saved requests expire after seven days if they have not been fulfilled. Send <code>/requests</code> in Telegram to manage or cancel them.</p>
   </section>
   <section id="website">
     <h2>Website and analytics</h2>
@@ -45,12 +51,13 @@ const sections = [
   </section>
   <section id="retention">
     <h2>How long data is kept</h2>
-    <p>Large-download links expire and temporary uploads are scheduled for deletion. Pairing records support reconnection until you unlink. Machine-level trial, usage, or purchase records can outlast a pairing. Support, operational, and transaction records may be kept as needed to resolve requests, run the service, prevent abuse, and meet legal obligations.</p>
+    <p>Large-download links expire and temporary uploads are scheduled for deletion. Synced copies support offline access until they’re replaced or removed. Pairing records support reconnection until you unlink. Machine-level trial, usage, or purchase records can outlast a pairing. Support, operational, and transaction records may be kept as needed to resolve requests, run the service, prevent abuse, and meet legal obligations.</p>
     <p>Telegram manages copies in your chat. Your computer stores its own search index and app data, and copies you download remain where you saved them.</p>
   </section>
   <section id="choices">
     <h2>Your choices and requests</h2>
-    <p>Send <code>/unlink</code> to the bot to disconnect all computers from that Telegram chat and revoke their pairing credentials. Use Telegram’s controls to manage chat history. Unlinking leaves local app data and previously delivered copies in place.</p>
+    <p>Stop syncing a folder from PocketDesk’s tray menu to remove its cloud copies when your computer reconnects. Send <code>/unlink</code> to disconnect all computers from your Telegram chat. This revokes access to their synced copies and schedules those copies for deletion.</p>
+    <p>Use Telegram’s controls to manage chat history. Unlinking leaves local app data and previously delivered copies in place.</p>
     <p>Depending on where you live, you may have rights to access, correct, or delete personal information, object to or restrict its use, or complain to your local privacy authority. For a request or question, visit <a href={`${base}support/#contact`}>PocketDesk Support</a>. PocketDesk may need to verify that the request is yours.</p>
   </section>
 </TrustLayout>

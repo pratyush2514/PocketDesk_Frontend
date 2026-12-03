@@ -6,6 +6,7 @@ const sections = [
   ['pairing', 'Pairing and device access'],
   ['search', 'Search and folder access'],
   ['transfers', 'Files and video in transit'],
+  ['offline', 'Offline copies'],
   ['disconnect', 'Disconnect your devices'],
   ['reporting', 'Report a security concern'],
 ] as const;
@@ -27,6 +28,10 @@ const sections = [
       <li><strong>Protected downloads.</strong> Your computer encrypts large files with a fresh AES-256-GCM key before upload. The download page decrypts the bytes in your browser. Anyone with the full link can download the file before it expires, so keep it private.</li>
       <li><strong>Video playback.</strong> Remote playback may travel through the hosted relay. Treat any playback link as private while it is active.</li>
     </ul>
+  </section>
+  <section id="offline">
+    <h2>Offline copies</h2>
+    <p>When you choose folders to sync, PocketDesk stores encrypted file copies in a private Cloudflare R2 bucket. The relay manages the keys and checks the linked Telegram account before providing a copy. See the <a href={`${base}privacy/#offline`}>Privacy Policy</a> for the data involved and how to remove synced copies.</p>
   </section>
   <section id="disconnect">
     <h2>Disconnect your devices</h2>

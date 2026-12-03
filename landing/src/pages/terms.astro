@@ -7,13 +7,14 @@ const sections = [
   ['responsibilities', 'Your devices and files'],
   ['acceptable-use', 'Acceptable use'],
   ['plans', 'Free and Pro'],
+  ['offline', 'Offline access and saved requests'],
   ['availability', 'Availability and changes'],
   ['rights', 'Your rights and support'],
 ] as const;
 ---
 
-<TrustLayout slug="terms" title="Terms of Use" icon="file" sections={sections} description="The rules for using the PocketDesk app, website, and hosted Telegram integration.">
-  <p class="policy-date">Updated <time datetime="2026-12-02">December 2, 2026</time></p>
+<TrustLayout slug="terms" title="Terms and Conditions" icon="file" sections={sections} description="The terms for using the PocketDesk app, website, and hosted Telegram integration.">
+  <p class="policy-date">Updated <time datetime="2026-12-03">December 3, 2026</time></p>
   <section id="service">
     <h2>Using PocketDesk</h2>
     <p>By using PocketDesk’s website, desktop app, or hosted Telegram integration, you agree to these terms. You must be able to enter into this agreement under the laws that apply to you and meet the requirements of any third-party service you use with PocketDesk.</p>
@@ -32,9 +33,14 @@ const sections = [
     <p>Free is available under the limits shown on the <a href={`${base}#pricing`}>pricing page</a>. When Pro is available, checkout shows the price, any applicable taxes, and any purchase or refund terms before payment. A one-time Pro purchase does not renew automatically.</p>
     <p>Pro access depends on the supported activation flow. If you replace a computer or need help with a purchase or refund, contact <a href={`${base}support/`}>PocketDesk Support</a> and keep your purchase reference handy.</p>
   </section>
+  <section id="offline">
+    <h2>Offline access and saved requests</h2>
+    <p>When you turn on folder sync, you authorize PocketDesk to upload encrypted copies of the files in the folders you choose. Only sync files you have permission to store remotely. Offline access shows the latest successful sync, which may be older than the file on your computer.</p>
+    <p>A saved request depends on your computer reconnecting with PocketDesk running before the request expires. You can cancel requests in Telegram and stop syncing folders from the desktop tray.</p>
+  </section>
   <section id="availability">
     <h2>Availability and changes</h2>
-    <p>Remote features depend on your computer being awake and online, as well as on Telegram and PocketDesk’s hosted services. Features may be interrupted or changed for maintenance, security, or third-party service changes. Keep an independent backup of important files.</p>
+    <p>Live remote features depend on your computer being awake and online, as well as on Telegram and PocketDesk’s hosted services. Features may be interrupted or changed for maintenance, security, or third-party service changes. Keep an independent backup of important files.</p>
     <p>You can stop using PocketDesk at any time. Send <code>/unlink</code> in Telegram to disconnect your computers, then remove the desktop app if you no longer need it. Updates to these terms will be posted on this page with a revised date.</p>
   </section>
   <section id="rights">

@@ -7,7 +7,7 @@ const host = import.meta.env.PUBLIC_POSTHOG_HOST?.trim() || 'https://us.i.postho
 
 {key?.startsWith('phc_') && (
   <>
-    <details class="site-analytics" data-site-analytics data-key={key} data-host={host} hidden>
+    <details id="analytics-settings" class="site-analytics" data-site-analytics data-key={key} data-host={host} hidden>
       <summary>Analytics settings <Icon name="chevron" size={14} /></summary>
       <div class="analytics-options">
         <p>Let PostHog record clicks, scrolling, and a replay of your visit to this page.</p>

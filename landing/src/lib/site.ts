@@ -21,5 +21,5 @@ export const analyticsEnabled = import.meta.env.PUBLIC_POSTHOG_KEY?.trim().start
 export const trustPages = [
   { slug: 'privacy', title: 'Privacy Policy' },
   { slug: 'security', title: 'Security' },
-  { slug: 'terms', title: 'Terms of Use' },
+  { slug: 'terms', title: 'Terms and Conditions' },
 ] as const;
