@@ -1,6 +1,7 @@
 ---
 import '../styles/site.css';
 import SiteFooter from '../components/SiteFooter.astro';
+import SeoHead from '../components/SeoHead.astro';
 import Icon from '../components/Icon.astro';
 import { base, trustPages } from '../lib/site';
 import { downloadPage } from '../lib/downloads';
@@ -19,12 +20,7 @@ const { slug, title, description, icon, sections } = Astro.props;
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#282829" />
-    <link rel="icon" href={`${base}pocketdesk.svg`} type="image/svg+xml" />
-    <title>{title} | PocketDesk</title>
+    <SeoHead title={title.startsWith('PocketDesk') ? title : `${title} | PocketDesk`} description={description} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

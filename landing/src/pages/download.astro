@@ -1,6 +1,7 @@
 ---
 import Icon from '../components/Icon.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import SeoHead from '../components/SeoHead.astro';
 import { downloadPage, installers, installerUrl } from '../lib/downloads';
 import { base } from '../lib/site';
 import '../styles/site.css';
@@ -10,12 +11,10 @@ import '../styles/download.css';
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Download PocketDesk for Windows, macOS, or Linux and connect your computer to Telegram." />
-    <meta name="theme-color" content="#282829" />
-    <link rel="icon" href={`${base}pocketdesk.svg`} />
-    <title>Download PocketDesk for Windows, macOS, and Linux</title>
+    <SeoHead
+      title="Download PocketDesk for Windows, macOS, and Linux"
+      description="Get the official PocketDesk download for Windows, Apple silicon and Intel Macs, or Linux x64 and ARM64. Pair your computer with Telegram to get started."
+    />
   </head>
   <body class="download-document">
     <a href="#main" class="skip">Skip to content</a>

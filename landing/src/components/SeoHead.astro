@@ -1,0 +1,41 @@
+---
+import { base } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const site = Astro.site;
+if (!site) throw new Error('Set the Astro site URL before rendering SEO metadata.');
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), site);
+const socialImage = new URL(`${base}pocketdesk-social.jpg`, site);
+const imageAlt = 'PocketDesk. Access files on your computer from Telegram.';
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="theme-color" content="#282829" />
+<meta name="robots" content="max-image-preview:large" />
+<link rel="canonical" href={canonical.href} />
+<link rel="icon" href={`${base}pocketdesk.svg`} type="image/svg+xml" />
+<link rel="apple-touch-icon" href={`${base}pocketdesk.png`} />
+<link rel="describedby" href={`${base}llms.txt`} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="PocketDesk" />
+<meta property="og:url" content={canonical.href} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={socialImage.href} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={socialImage.href} />
+<meta name="twitter:image:alt" content={imageAlt} />
