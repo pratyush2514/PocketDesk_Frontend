@@ -4,6 +4,7 @@ import player from '../../public/media/player.webp';
 import '../styles/site.css';
 import ChatDemo from '../components/ChatDemo.astro';
 import DownloadAction from '../components/DownloadAction.astro';
+import FileComparison from '../components/FileComparison.astro';
 import FooterCredit from '../components/FooterCredit.astro';
 import Icon from '../components/Icon.astro';
 import SeoHead from '../components/SeoHead.astro';
@@ -102,6 +103,8 @@ const questions = [
           {facts.map(({ id, title, detail, icon }) => <div id={id}><Icon name={icon} size={20} /><strong>{title}</strong><p>{detail}</p></div>)}
         </div>
       </section>
+
+      <FileComparison />
 
       <section class="container section" id="features" aria-labelledby="features-title">
         <h2 class="section-head" id="features-title">What you can do from chat</h2>

@@ -1,0 +1,251 @@
+---
+import { Image } from 'astro:assets';
+import coastline from '../../public/media/coastline.webp';
+import Icon from './Icon.astro';
+import { base } from '../lib/site';
+
+const examples = [
+  {
+    id: 'document',
+    task: 'Get a document',
+    kind: 'file',
+    filename: 'Venue brief.pdf',
+    steps: [
+      { icon: 'file', label: 'Find it on your computer' },
+      { icon: 'mail', label: 'Email it to yourself' },
+      { icon: 'phone', label: 'Open the attachment on your phone' },
+    ],
+    request: 'Send me the venue brief.',
+    result: 'Open the attachment in Telegram',
+  },
+  {
+    id: 'photo',
+    task: 'Open a photo',
+    kind: 'photo',
+    filename: 'Coastline.jpg',
+    steps: [
+      { icon: 'folder', label: 'Put the photo in a synced folder' },
+      { icon: 'cloud', label: 'Let the folder sync' },
+      { icon: 'phone', label: 'Open the photo in the cloud app' },
+    ],
+    request: 'Send me Coastline.jpg.',
+    result: 'Open the photo in Telegram',
+  },
+  {
+    id: 'video',
+    task: 'Watch a video',
+    kind: 'video',
+    filename: 'Harbor walkthrough.mp4',
+    steps: [
+      { icon: 'video', label: 'Find the video on your computer' },
+      { icon: 'cloud', label: 'Upload it to cloud storage' },
+      { icon: 'phone', label: 'Open and play it in the cloud app' },
+    ],
+    request: 'Play the harbor walkthrough.',
+    result: 'Up to one minute on Free. Full playback on Pro.',
+  },
+] as const;
+---
+
+<section class="container section comparison" id="compare" aria-labelledby="comparison-title">
+  <h2 id="comparison-title">When the file you need is on your computer</h2>
+  <p class="intro">See how to open a document, photo, or video on your phone using familiar tools or by asking PocketDesk in Telegram.</p>
+
+  <div class="comparison-panel">
+    <table aria-labelledby="comparison-title">
+      <thead>
+        <tr>
+          <th scope="col" id="comparison-usual"><span>Without PocketDesk</span></th>
+          <th scope="col" id="comparison-pocketdesk">
+            <span><img src={`${base}pocketdesk.svg`} width="24" height="24" alt="" />With PocketDesk</span>
+          </th>
+        </tr>
+      </thead>
+      {examples.map(({ id, task, kind, filename, steps, request, result }) => (
+        <tbody>
+          <tr>
+            <th class="task" id={`comparison-${id}`} scope="rowgroup" colspan="2">
+              <span><Icon name={kind} size={17} />{task}</span>
+            </th>
+          </tr>
+          <tr>
+            <td class="usual" headers={`comparison-${id} comparison-usual`}>
+              <ol class="transfer">
+                {steps.map(({ icon, label }) => (
+                  <li><span class="step-icon"><Icon name={icon} size={18} /></span><span>{label}</span></li>
+                ))}
+              </ol>
+            </td>
+            <td class="pocketdesk" headers={`comparison-${id} comparison-pocketdesk`}>
+              <div class="conversation">
+                <p class="request"><span class="visually-hidden">You ask in Telegram: </span>{request}</p>
+                <div class="result">
+                  {kind === 'photo' ? (
+                    <Image class="result-icon result-photo" src={coastline} width={96} height={80} fit="cover" alt="" />
+                  ) : (
+                    <span class:list={['result-icon', { 'result-video': kind === 'video' }]}>
+                      <Icon name={kind} size={21} />
+                    </span>
+                  )}
+                  <div>
+                    <span class="visually-hidden">PocketDesk replies: </span>
+                    <strong>{filename}</strong>
+                    <small>{result}</small>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      ))}
+      <tfoot>
+        <tr>
+          <td headers="comparison-usual"><strong>Already sent or synced?</strong> You can open that copy even when your computer is off.</td>
+          <td headers="comparison-pocketdesk"><strong>Getting a file on demand?</strong> Keep your computer awake, online, and running PocketDesk. It can search the folders you’ve allowed.</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</section>
+
+<style>
+  .comparison :where(h2) { max-width: 22ch; }
+  .intro { max-width: 60ch; margin-top: 12px; color: var(--color-ink-2); }
+  .comparison-panel {
+    overflow: hidden;
+    margin-top: clamp(22px, 4vw, 38px);
+    border: 1px solid var(--color-rule-active);
+    border-radius: var(--radius-card);
+    background: var(--color-paper-2);
+    box-shadow: var(--shadow-popover);
+  }
+  table { width: 100%; table-layout: fixed; border-spacing: 0; text-align: start; }
+  th, td { text-align: start; }
+  thead th {
+    padding: 15px clamp(10px, 2.8vw, 32px);
+    background: var(--color-raised);
+    font-weight: 650;
+  }
+  thead th + th {
+    border-inline-start: 1px solid var(--color-rule-active);
+    background: var(--color-brand-panel);
+    color: var(--color-brand-surface);
+  }
+  thead span, .task span { display: flex; align-items: center; gap: 8px; }
+  thead img { flex: none; }
+  .task {
+    padding: 10px clamp(10px, 2.8vw, 32px);
+    border-block: 1px solid var(--color-rule);
+    background: var(--color-paper);
+    font-size: var(--text-sm);
+    font-weight: 650;
+  }
+  .task :global(svg) { flex: none; color: var(--color-muted); }
+  tbody td {
+    padding: clamp(10px, 2.5vw, 28px) clamp(9px, 2.8vw, 32px);
+    vertical-align: middle;
+  }
+  .pocketdesk {
+    border-inline-start: 1px solid var(--color-rule);
+    background: color-mix(in srgb, var(--color-chat) 55%, var(--color-paper-2));
+  }
+  .transfer {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .transfer li {
+    position: relative;
+    display: grid;
+    grid-template-rows: 36px auto;
+    align-content: start;
+    gap: 7px;
+    padding-inline-end: 10px;
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    line-height: 1.35;
+  }
+  .transfer li:not(:last-child)::before {
+    position: absolute;
+    top: 18px;
+    inset-inline: 44px 8px;
+    border-top: 1px solid var(--color-rule-active);
+    content: '';
+  }
+  .step-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--color-rule-active);
+    border-radius: 10px;
+    background: var(--color-raised);
+    color: var(--color-ink);
+  }
+  .conversation { display: grid; justify-items: start; gap: 8px; max-width: 420px; }
+  .request {
+    justify-self: end;
+    margin: 0;
+    padding: 7px 10px;
+    border-radius: 10px 10px 3px 10px;
+    background: var(--color-message);
+    color: var(--color-stage-text);
+    font-size: var(--text-sm);
+    line-height: 1.35;
+  }
+  .result {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 8px 11px 8px 8px;
+    border: 1px solid color-mix(in srgb, var(--color-chat-blue) 20%, var(--color-reply));
+    border-radius: 10px 10px 10px 3px;
+    background: var(--color-reply);
+    color: var(--color-stage-text);
+    font-size: var(--text-sm);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .result small { display: block; margin-top: 2px; color: var(--color-stage-muted); }
+  .result-icon {
+    display: grid;
+    flex: 0 0 42px;
+    place-items: center;
+    width: 42px;
+    height: 38px;
+    border-radius: 7px;
+    background: var(--color-chat);
+    color: var(--color-chat-blue);
+  }
+  .result-photo { object-fit: cover; }
+  .result-video { color: var(--color-tint-violet); }
+  tfoot td {
+    padding: 14px clamp(10px, 2.8vw, 32px);
+    border-top: 1px solid var(--color-rule);
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    vertical-align: top;
+  }
+  tfoot td + td { border-inline-start: 1px solid var(--color-rule); }
+  tfoot strong { color: var(--color-ink); }
+
+  @media (max-width: 680px) {
+    .transfer { grid-template-columns: 1fr; gap: 10px; }
+    .transfer li { grid-template: auto / 27px minmax(0, 1fr); align-items: center; gap: 6px; padding: 0; }
+    .transfer li:not(:last-child)::before { display: none; }
+    .step-icon { width: 26px; height: 26px; border-radius: 7px; }
+    .step-icon :global(svg) { width: 15px; height: 15px; }
+    .result { flex-wrap: wrap; gap: 6px; padding: 7px; }
+    .result-icon { flex: 0 0 31px; width: 31px; height: 29px; }
+    .result-icon :global(svg) { width: 17px; height: 17px; }
+  }
+  @media (max-width: 390px) {
+    thead th { font-size: var(--text-sm); }
+    thead img { display: none; }
+    .transfer li, .request, .result, tfoot td { font-size: var(--text-xs); }
+  }
+</style>
