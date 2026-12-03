@@ -1,4 +1,5 @@
 ---
+import FooterCredit from './FooterCredit.astro';
 import SiteAnalytics from './SiteAnalytics.astro';
 import { base, bot, trustPages } from '../lib/site';
 import { downloadPage } from '../lib/downloads';
@@ -35,5 +36,5 @@ const home = isHome ? '' : base;
       <a href={bot}>Open PocketDesk in Telegram</a>
     </div>
   </div>
-  <div class="footer-base"><span>© 2026 PocketDesk</span></div>
+  <FooterCredit />
 </footer>

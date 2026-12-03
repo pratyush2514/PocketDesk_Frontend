@@ -4,6 +4,7 @@ import player from '../../public/media/player.webp';
 import '../styles/site.css';
 import ChatDemo from '../components/ChatDemo.astro';
 import DownloadAction from '../components/DownloadAction.astro';
+import FooterCredit from '../components/FooterCredit.astro';
 import Icon from '../components/Icon.astro';
 import SeoHead from '../components/SeoHead.astro';
 import SiteAnalytics from '../components/SiteAnalytics.astro';
@@ -256,7 +257,7 @@ const questions = [
         <div><strong>Privacy &amp; terms</strong><a href={`${base}privacy/`}>Privacy Policy</a><a href={`${base}terms/`}>Terms and Conditions</a><a href={`${base}security/`}>Security</a><SiteAnalytics /></div>
         <div><strong>Help</strong><a href="#questions">Common questions</a><a href={contact ?? `${base}support/`}>{contact ? 'Contact support' : 'Setup and help'}</a><a href={bot}>Open PocketDesk in Telegram</a></div>
       </div>
-      <div class="footer-base"><span>© 2026 PocketDesk</span></div>
+      <FooterCredit />
     </footer>
 
     <script>
