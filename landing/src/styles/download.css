@@ -1,0 +1,161 @@
+/* Hallmark · v2.0.0 · PocketDesk theme · hero: Banner · signature: a night landscape frames a direct path to the right installer. */
+/* critique: downloads and pairing stay prominent while the illustration provides atmosphere around the content. */
+/* Hallmark · waive 44c · Banner posture · The installer list starts in the download page’s first screen for visitors who need a different build. */
+:root {
+  --night-art: url('/media/pocketdesk-night.webp');
+  --night-wash: #101b27e8;
+  --night-edge: #223547;
+  --night-halo: #9bcaff1a;
+  --download-shadow: 0 15px 40px #0006;
+}
+
+.desktop-platforms {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  margin-bottom: var(--space-md);
+  padding: 8px 12px;
+  border: 1px solid var(--color-rule-active);
+  border-radius: 100px;
+  color: var(--color-ink-2);
+  background: var(--color-paper-2);
+  font-size: var(--text-xs);
+  text-decoration: none;
+}
+.desktop-platforms :where(span) { display: inline-flex; align-items: center; gap: 4px; }
+.desktop-platforms:hover { color: var(--color-accent); }
+.download-action { position: relative; display: inline-flex; align-items: stretch; max-width: 100%; }
+.button.download-main { border-radius: 100px; }
+.download-action .download-main { border-radius: 100px 0 0 100px; }
+.download-picker { display: flex; }
+.download-toggle {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-width: 40px;
+  min-height: 44px;
+  border-inline-start: 1px solid var(--color-accent-ink);
+  border-radius: 0 100px 100px 0;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  list-style: none;
+  cursor: pointer;
+}
+.download-toggle::-webkit-details-marker { display: none; }
+.download-toggle:hover { background: var(--color-accent-hover); }
+.download-toggle:focus-visible { position: relative; z-index: 1; }
+.download-picker[open] :where(summary svg) { transform: rotate(180deg); }
+.download-popover {
+  position: absolute;
+  z-index: 3;
+  inset: calc(100% + 7px) auto auto 0;
+  display: grid;
+  width: 240px;
+  max-width: 82vi;
+  padding: 4px;
+  margin: 0;
+  border: 1px solid var(--color-rule-active);
+  border-radius: 15px;
+  background: var(--color-raised);
+  text-align: left;
+  list-style: none;
+}
+.download-popover li { display: grid; }
+.download-popover :where(a) { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; border-radius: 9px; text-decoration: none; }
+.download-popover :where(a:hover) { background: var(--color-selection); color: var(--color-accent); }
+.download-popover :where(strong, small) { display: block; }
+.download-popover :where(small) { color: var(--color-ink-2); }
+.download-all-link { border-top: 1px solid var(--color-rule); margin-top: 4px; padding-top: 4px; font-size: var(--text-sm); }
+
+.demo-landscape {
+  margin-top: clamp(24px, 4vw, 40px);
+  padding: clamp(8px, 2.1vw, 24px);
+  border: 1px solid var(--night-edge);
+  border-radius: 26px;
+  background: var(--night-art) center 69% / cover var(--night-edge);
+}
+.demo-landscape .demo { margin: 0; box-shadow: var(--download-shadow); }
+.demo-landscape .stage { background: var(--night-art) center / cover var(--night-edge); }
+.landing-root .pricing :where(.plan) { position: relative; overflow: clip; }
+.landing-root .pricing .plan::before {
+  content: '';
+  display: block;
+  align-self: stretch;
+  flex: 0 0 clamp(68px, 9vw, 111px);
+  border-radius: 12px;
+  background: linear-gradient(var(--night-halo), var(--night-halo)), var(--night-art) 25% 62% / cover var(--night-edge);
+}
+.landing-root .pricing .plan-pro::before { background-position: center, 85% 87%; }
+.landscape-close {
+  display: grid;
+  place-items: center;
+  min-height: clamp(265px, 38vw, 412px);
+  padding: clamp(24px, 6vw, 64px);
+  border: 1px solid var(--night-edge);
+  border-radius: 26px;
+  background: radial-gradient(ellipse at 50% 41%, var(--night-wash), transparent 95%), var(--night-art) center 69% / cover var(--night-edge);
+  text-align: center;
+}
+.landscape-close :where(h2) { max-width: 19ch; margin-inline: auto; }
+.landscape-close :where(p) { margin: 12px auto 20px; color: var(--color-ink); }
+
+.download-page { padding-block-start: clamp(24px, 5vw, 58px); }
+.download-hero {
+  display: grid;
+  place-items: center;
+  min-height: clamp(340px, 40vw, 480px);
+  padding: clamp(24px, 5vw, 56px);
+  border: 1px solid var(--night-edge);
+  border-radius: 26px;
+  background: radial-gradient(ellipse at 50% 44%, var(--night-wash) 16%, transparent 88%), var(--night-art) center 65% / cover var(--night-edge);
+  box-shadow: var(--download-shadow);
+  text-align: center;
+}
+.download-intro :where(img) { margin: 0 auto 16px; filter: drop-shadow(0 4px 14px var(--night-wash)); }
+.download-intro :where(h1) { font-size: clamp(2.3rem, 6vw, 4.7rem); text-wrap: balance; }
+.download-intro :where(p) { margin: 12px auto 0; }
+.download-hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.download-hero-actions .quiet { border-radius: 100px; background: var(--night-wash); }
+.download-build-note { color: var(--color-ink-2); font-size: var(--text-sm); }
+.installer-section { max-width: 880px; margin: clamp(40px, 6vw, 64px) auto 0; }
+.installer-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 16px; }
+.installer-list { margin: 0; padding: 0; list-style: none; }
+.installer-list :where(li) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, .66fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 4px;
+  border-top: 1px solid var(--color-rule-active);
+}
+.installer-list :where(li:last-child) { border-bottom: 1px solid var(--color-rule-active); }
+.installer-icon { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 11px; background: var(--color-selection); color: var(--color-accent); }
+.installer-info :where(strong, small) { display: block; }
+.installer-info :where(small), .installer-format { color: var(--color-ink-2); font-size: var(--text-sm); }
+.download-next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 880px; gap: var(--gap-columns); margin: clamp(36px, 8.5vw, 124px) auto 0; }
+.download-next :where(h2) { grid-column: 1 / -1; }
+.download-next :where(div) { display: grid; justify-items: start; align-content: start; gap: 12px; padding: clamp(16px, 3vw, 28px); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); }
+.download-next :where(svg) { color: var(--color-accent); }
+.download-next :where(p) { color: var(--color-ink-2); }
+.download-next :where(.button) { margin-top: 4px; }
+.share-status:empty { display: none; }
+.download-page :where(a, button):active { transform: translateY(1px); }
+.download-page :where(button):disabled { color: var(--color-muted); background: var(--color-raised); cursor: default; }
+
+@media (max-width: 43rem) {
+  .download-next { grid-template-columns: minmax(0, 1fr); }
+  .installer-list :where(li) { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; }
+  .installer-format { display: none; }
+  .installer-list :where(.button svg) { display: none; }
+  .download-popover { inset-inline-start: 50%; transform: translateX(-50%); }
+}
+@media (max-width: 24rem) {
+  .download-document .footer-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); column-gap: 8px; }
+  .installer-icon { width: 34px; height: 36px; }
+  .installer-list :where(.button) { padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .download-picker[open] .download-popover { animation: download-open 150ms ease-out both; }
+  @keyframes download-open { from { opacity: 0; translate: 0 -5px; } to { opacity: 1; translate: 0 0; } }
+}

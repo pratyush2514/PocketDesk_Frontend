@@ -7,22 +7,22 @@ const sections = [
   ['responsibilities', 'Your devices and files'],
   ['acceptable-use', 'Acceptable use'],
   ['plans', 'Free and Pro'],
-  ['offline', 'Offline access and saved requests'],
+  ['offline', 'Files and requests saved for later'],
   ['availability', 'Availability and changes'],
   ['rights', 'Your rights and support'],
 ] as const;
 ---
 
-<TrustLayout slug="terms" title="Terms and Conditions" icon="file" sections={sections} description="The terms for using the PocketDesk app, website, and hosted Telegram integration.">
+<TrustLayout slug="terms" title="Terms and Conditions" icon="file" sections={sections} description="The rules for using PocketDesk on your computer, on this website, and in Telegram.">
   <p class="policy-date">Updated <time datetime="2026-12-03">December 3, 2026</time></p>
   <section id="service">
     <h2>Using PocketDesk</h2>
-    <p>By using PocketDesk’s website, desktop app, or hosted Telegram integration, you agree to these terms. You must be able to enter into this agreement under the laws that apply to you and meet the requirements of any third-party service you use with PocketDesk.</p>
+    <p>By using the PocketDesk website, the app, or PocketDesk in Telegram, you agree to these terms. You must be legally able to agree to them and follow the rules of any other service you use with PocketDesk.</p>
   </section>
   <section id="responsibilities">
     <h2>Your devices and files</h2>
-    <p>Only link computers you own or are authorized to manage. You are responsible for the folders you enable, the requests sent from your linked chat, and the people you share files or access links with.</p>
-    <p>You keep the rights you have in your content. You authorize PocketDesk to process the content needed to carry out your requests, such as searching a folder or delivering a file. The <a href={`${base}privacy/`}>Privacy Policy</a> describes how that information is handled.</p>
+    <p>Only connect computers you own or have permission to manage. You’re responsible for the folders you share, the requests sent from your connected chat, and who you share files or links with.</p>
+    <p>You keep your rights to your content. You give PocketDesk permission to use it as needed to carry out your requests, such as searching a folder or sending a file. The <a href={`${base}privacy/`}>Privacy Policy</a> describes how PocketDesk handles that information.</p>
   </section>
   <section id="acceptable-use">
     <h2>Acceptable use</h2>
@@ -31,16 +31,16 @@ const sections = [
   <section id="plans">
     <h2>Free and Pro</h2>
     <p>Free is available under the limits shown on the <a href={`${base}#pricing`}>pricing page</a>. When Pro is available, checkout shows the price, any applicable taxes, and any purchase or refund terms before payment. A one-time Pro purchase does not renew automatically.</p>
-    <p>Pro access depends on the supported activation flow. If you replace a computer or need help with a purchase or refund, contact <a href={`${base}support/`}>PocketDesk Support</a> and keep your purchase reference handy.</p>
+    <p>Follow the instructions for your purchase to turn on Pro. If you replace a computer or need help with a purchase or refund, visit <a href={`${base}support/`}>PocketDesk Support</a> and keep your purchase reference handy.</p>
   </section>
   <section id="offline">
-    <h2>Offline access and saved requests</h2>
-    <p>When you turn on folder sync, you authorize PocketDesk to upload encrypted copies of the files in the folders you choose. Only sync files you have permission to store remotely. Offline access shows the latest successful sync, which may be older than the file on your computer.</p>
-    <p>A saved request depends on your computer reconnecting with PocketDesk running before the request expires. You can cancel requests in Telegram and stop syncing folders from the desktop tray.</p>
+    <h2>Files and requests saved for later</h2>
+    <p>When you make folders available while your computer is off, you give PocketDesk permission to store encrypted copies of those files online. Only choose files you have permission to store online. The last saved copy can be older than the file on your computer.</p>
+    <p>For a saved request to go through, your computer must come back online with PocketDesk running before the request expires. You can cancel requests in Telegram and stop saving folder copies in the PocketDesk menu on your computer.</p>
   </section>
   <section id="availability">
     <h2>Availability and changes</h2>
-    <p>Live remote features depend on your computer being awake and online, as well as on Telegram and PocketDesk’s hosted services. Features may be interrupted or changed for maintenance, security, or third-party service changes. Keep an independent backup of important files.</p>
+    <p>Features that use your computer in real time depend on it being awake and connected to the internet. They also depend on Telegram and PocketDesk’s online services. Features may stop working temporarily or change because of maintenance, security, or changes to other services. Keep a separate backup of important files.</p>
     <p>You can stop using PocketDesk at any time. Send <code>/unlink</code> in Telegram to disconnect your computers, then remove the desktop app if you no longer need it. Updates to these terms will be posted on this page with a revised date.</p>
   </section>
   <section id="rights">

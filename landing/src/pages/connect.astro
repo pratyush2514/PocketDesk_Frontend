@@ -1,6 +1,7 @@
 ---
 import '../styles/site.css';
 import Icon from '../components/Icon.astro';
+import { downloadPage } from '../lib/downloads';
 
 const base = import.meta.env.BASE_URL;
 ---
@@ -11,7 +12,7 @@ const base = import.meta.env.BASE_URL;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#282829" />
-    <meta name="description" content="Install PocketDesk on your computer and link it to Telegram from your phone." />
+    <meta name="description" content="Install PocketDesk on your computer and connect it to Telegram from your phone." />
     <link rel="icon" href={`${base}pocketdesk.svg`} type="image/svg+xml" />
     <title>Connect PocketDesk to Telegram</title>
   </head>
@@ -21,31 +22,31 @@ const base = import.meta.env.BASE_URL;
 
       <header class="connect-intro">
         <h1>Connect your computer to Telegram</h1>
-        <p>Install PocketDesk on the computer you want to reach. Link it to Telegram and use it from your phone, including over mobile data.</p>
+        <p>Install PocketDesk on the computer you want to reach. Then use Telegram on your phone to look for a file or see if your computer is on.</p>
       </header>
 
       <section class="connect-options" aria-label="Choose where to start">
         <details name="connect-intent" open>
-          <summary><span>I need the desktop app</span><Icon name="chevron" size={16} /></summary>
+          <summary><span>I need to install PocketDesk</span><Icon name="chevron" size={16} /></summary>
           <div class="connect-option">
             <ol>
               <li>Open the downloads page on the computer you want to connect. On your phone? Send yourself the link.</li>
               <li>Install and open PocketDesk, then choose <strong>I have PocketDesk open</strong> below.</li>
             </ol>
             <div class="connect-actions">
-              <a class="button" href={`${base}#download`} data-install-link>Go to downloads</a>
+              <a class="button" href={downloadPage} data-install-link>Go to downloads</a>
               <button class="button quiet" type="button" data-share-link hidden>Share download link</button>
             </div>
             <p class="connect-status" data-share-status role="status"></p>
           </div>
         </details>
-        <details name="connect-intent">
+        <details name="connect-intent" id="pair">
           <summary><span>I have PocketDesk open</span><Icon name="chevron" size={16} /></summary>
           <div class="connect-option">
             <ol>
-              <li>Find the QR code in the PocketDesk app on your computer.</li>
-              <li>Scan that code with your phone’s camera. Open the Telegram link and tap <strong>Start</strong>.</li>
-              <li>Send <code class="connect-message">/ping</code> in Telegram to check the connection.</li>
+              <li>On your computer, open PocketDesk and look for the square code.</li>
+              <li>Point your phone’s camera at the code. Tap the link that appears, then tap <strong>Start</strong> in Telegram.</li>
+              <li>In the PocketDesk chat, send <code class="connect-message">/ping</code> to check that it can reach your computer.</li>
             </ol>
             <p>If PocketDesk doesn’t reply, check that the computer is awake, online, and running PocketDesk.</p>
           </div>
@@ -55,6 +56,8 @@ const base = import.meta.env.BASE_URL;
     </main>
 
     <script>
+      const pairStep = document.querySelector<HTMLDetailsElement>('#pair');
+      if (pairStep && location.hash === '#pair') pairStep.open = true;
       const link = document.querySelector<HTMLAnchorElement>('[data-install-link]');
       const share = document.querySelector<HTMLButtonElement>('[data-share-link]');
       const status = document.querySelector<HTMLElement>('[data-share-status]');

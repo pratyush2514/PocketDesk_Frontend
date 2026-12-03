@@ -3,26 +3,26 @@ import TrustLayout from '../layouts/TrustLayout.astro';
 import { base, bot, contact } from '../lib/site';
 
 const sections = [
-  ['setup', 'Setup and troubleshooting'],
+  ['setup', 'Get started or fix a problem'],
   ['contact', 'Contact PocketDesk'],
 ] as const;
 ---
 
-<TrustLayout slug="support" title="PocketDesk Support" icon="telegram" sections={sections} description="Get help pairing your computer, troubleshooting a connection, or contacting PocketDesk.">
+<TrustLayout slug="support" title="PocketDesk Support" icon="telegram" sections={sections} description="Get help connecting your computer or using PocketDesk in Telegram.">
   <section id="setup">
-    <h2>Setup and troubleshooting</h2>
+    <h2>Get started or fix a problem</h2>
     <ul>
-      <li>Follow the <a href={`${base}connect/`}>setup guide</a> to install the app and pair your computer.</li>
-      <li>Send <code>/ping</code> to the <a href={bot}>official PocketDesk bot</a> to test the connection. Check that your computer is awake, online, and running PocketDesk.</li>
-      <li>Check the <a href={`${base}#questions`}>FAQ</a> for help with transfers, expired links, and multiple computers.</li>
+      <li>Follow the <a href={`${base}connect/`}>setup guide</a> to install PocketDesk and connect it to Telegram.</li>
+      <li>To check the connection, open the <a href={bot}>PocketDesk chat in Telegram</a> and send <code>/ping</code>. If you get no reply, check that your computer is awake, connected to the internet, and running PocketDesk.</li>
+      <li>See the <a href={`${base}#questions`}>common questions</a> for help with downloads, expired links, and using more than one computer.</li>
     </ul>
   </section>
   <section id="contact">
     <h2>Contact PocketDesk</h2>
     {contact ? (
-      <p><a href={contact}>Contact support</a> for help with your device, a purchase, or a privacy request. For technical questions, include your operating system and PocketDesk version.</p>
+      <p><a href={contact}>Contact support</a> for help with PocketDesk, a purchase, or a privacy request. When reporting a problem with the app, include whether you use Windows, macOS, or Linux and which version of PocketDesk you have.</p>
     ) : (
-      <p>Find the project maintainer through <a href="https://github.com/pratyush2514">Pratyush’s GitHub profile</a>. Use a private channel for purchases, privacy requests, and security issues.</p>
+      <p>Direct support is currently unavailable. The <a href={`${base}#questions`}>common questions</a> cover setup, downloads, and account access.</p>
     )}
     <p>See <a href={`${base}security/#reporting`}>security reporting</a> for what to include if you think you’ve found a security issue.</p>
   </section>

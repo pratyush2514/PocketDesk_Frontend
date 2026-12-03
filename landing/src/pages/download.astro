@@ -1,0 +1,124 @@
+---
+import Icon from '../components/Icon.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { downloadPage, installers, installerUrl } from '../lib/downloads';
+import { base } from '../lib/site';
+import '../styles/site.css';
+import '../styles/download.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Download PocketDesk for Windows, macOS, or Linux and connect your computer to Telegram." />
+    <meta name="theme-color" content="#282829" />
+    <link rel="icon" href={`${base}pocketdesk.svg`} />
+    <title>Download PocketDesk for Windows, macOS, and Linux</title>
+  </head>
+  <body class="download-document">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="masthead">
+      <nav class="container nav trust-nav" aria-label="Main navigation">
+        <a class="brand" href={base}><img src={`${base}pocketdesk.svg`} width="34" height="34" alt="" />PocketDesk</a>
+        <div class="nav-links"><a href={downloadPage} aria-current="page">Download</a><a href={`${base}#pricing`}>Pricing</a><a href={`${base}support/`}>Support</a></div>
+        <a class="button nav-download" href={`${base}connect/`}>Setup guide</a>
+      </nav>
+    </header>
+    <main class="container download-page" id="main">
+      <section class="download-hero" aria-labelledby="download-heading">
+        <div class="download-intro">
+          <img src={`${base}pocketdesk.svg`} width="64" height="64" alt="" />
+          <h1 id="download-heading">Download PocketDesk</h1>
+          <p>Install PocketDesk on your computer and connect it to Telegram.</p>
+          <div class="download-hero-actions">
+            <a class="button download-main" href="#installers" data-recommended><Icon name="download" size={18} /><span>Choose a download</span></a>
+            <a class="button quiet" href="#installers" data-all-builds hidden>All downloads</a>
+          </div>
+          <p class="download-build-note" data-build-note hidden></p>
+        </div>
+      </section>
+
+      <section class="installer-section" aria-labelledby="installer-title" id="installers">
+        <div class="installer-heading"><h2 id="installer-title">All downloads</h2></div>
+        <ul class="installer-list">
+          {installers.map(({ route, name, architecture, format, icon }) => (
+            <li>
+              <span class="installer-icon"><Icon name={icon} size={23} /></span>
+              <div class="installer-info"><strong>{name}</strong><small>{architecture}</small></div>
+              <span class="installer-format">{format}</span>
+              <a class="button quiet" href={installerUrl(route)} data-install-route={route} data-install-name={name} data-install-note={`For ${architecture}`} aria-label={`Download for ${name}, ${architecture}`}><Icon name="download" size={16} /><span>Download</span></a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="download-next" aria-labelledby="download-next-heading">
+        <h2 id="download-next-heading">Set up PocketDesk</h2>
+        <div id="on-your-phone">
+          <Icon name="telegram" size={26} />
+          <h3>On your phone?</h3>
+          <p>Send this page to your computer to install PocketDesk. You’ll use Telegram on your phone once you’re connected.</p>
+          <button type="button" class="button quiet" data-share-download hidden>Copy download link</button>
+          <p class="share-status" role="status" data-share-status></p>
+        </div>
+        <div>
+          <Icon name="link" size={26} />
+          <h3>Already installed?</h3>
+          <p>Open PocketDesk on your computer. Scan the code with your phone’s camera, then tap Start in Telegram.</p>
+          <a class="button quiet" href={`${base}connect/#pair`}>See how to connect</a>
+        </div>
+      </section>
+    </main>
+    <SiteFooter />
+
+    <script>
+      import { detectDownloadDevice } from '../lib/download-client';
+
+      const primary = document.querySelector<HTMLAnchorElement>('[data-recommended]');
+      const label = primary?.querySelector('span');
+      const allBuilds = document.querySelector<HTMLElement>('[data-all-builds]');
+      const note = document.querySelector<HTMLElement>('[data-build-note]');
+      if (primary && label && allBuilds && note) {
+        void detectDownloadDevice(navigator).then((device) => {
+          if (device === 'phone') {
+            primary.href = '#on-your-phone';
+            label.textContent = 'Send to your computer';
+          } else if (device) {
+            const build = document.querySelector<HTMLAnchorElement>(`[data-install-route="${device}"]`);
+            if (!build) return;
+            primary.href = build.href;
+            label.textContent = `Download for ${build.dataset.installName}`;
+            note.textContent = build.dataset.installNote ?? '';
+            note.hidden = false;
+          } else return;
+          allBuilds.hidden = false;
+        });
+      }
+
+      const share = document.querySelector<HTMLButtonElement>('[data-share-download]');
+      const status = document.querySelector('[data-share-status]');
+      const canShare = typeof navigator.share === 'function';
+      const canCopy = typeof navigator.clipboard?.writeText === 'function';
+      if (share && status && (canShare || canCopy)) {
+        share.hidden = false;
+        share.textContent = canShare ? 'Share download link' : 'Copy download link';
+        share.addEventListener('click', async () => {
+          status.textContent = '';
+          const url = new URL(location.pathname, location.origin).href;
+          try {
+            if (canShare) await navigator.share({ title: 'Download PocketDesk', url });
+            else {
+              await navigator.clipboard.writeText(url);
+              status.textContent = 'Link copied.';
+            }
+          } catch (error) {
+            if (error instanceof DOMException && error.name === 'AbortError') return;
+            status.textContent = 'Couldn’t share the link. Copy this page’s address from your browser.';
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

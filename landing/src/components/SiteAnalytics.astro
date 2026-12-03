@@ -8,18 +8,18 @@ const host = import.meta.env.PUBLIC_POSTHOG_HOST?.trim() || 'https://us.i.postho
 {key?.startsWith('phc_') && (
   <>
     <details id="analytics-settings" class="site-analytics" data-site-analytics data-key={key} data-host={host} hidden>
-      <summary>Analytics settings <Icon name="chevron" size={14} /></summary>
+      <summary>Website activity settings <Icon name="chevron" size={14} /></summary>
       <div class="analytics-options">
         <p>Let PostHog record clicks, scrolling, and a replay of your visit to this page.</p>
-        <label><input type="checkbox" data-analytics-consent /> Share usage data</label>
+        <label><input type="checkbox" data-analytics-consent /> Share my website activity</label>
       </div>
     </details>
-    <aside class="analytics-prompt" aria-label="Optional website analytics" data-analytics-prompt hidden>
+    <aside class="analytics-prompt" aria-label="Optional website activity sharing" data-analytics-prompt hidden>
       <strong>Help improve this page</strong>
       <p>Share clicks, scrolling, and a replay of your visit with PostHog. You can change this in the footer.</p>
       <div class="analytics-actions">
         <button class="button quiet" type="button" data-analytics-choice="denied">Skip</button>
-        <button class="button" type="button" data-analytics-choice="allowed">Allow analytics</button>
+        <button class="button" type="button" data-analytics-choice="allowed">Allow recording</button>
       </div>
     </aside>
   </>

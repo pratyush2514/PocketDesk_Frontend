@@ -24,14 +24,6 @@ const examples = [
   </fieldset>
 
   <div class="stage">
-    <Image
-      class="stage-wallpaper"
-      src={coastline}
-      alt=""
-      widths={[640, 800, 1000]}
-      sizes="(max-width: 43rem) 640px, (max-width: 1180px) 100vw, 1116px"
-      priority
-    />
     <div class="demo-views" data-demo-views aria-live="off">
       {examples.map((item, index) => (
         <div class="demo-view" id={`example-${item.id}`} data-panel hidden={index !== 0}>

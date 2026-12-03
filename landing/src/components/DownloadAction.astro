@@ -1,0 +1,63 @@
+---
+import Icon from './Icon.astro';
+import { downloadPage, installers, installerUrl } from '../lib/downloads';
+---
+
+<div class="download-action" id="download" data-download-action data-handoff={`${downloadPage}#on-your-phone`}>
+  <a class="button download-main" href={downloadPage} data-download-primary>
+    <span data-platform-icon="default"><Icon name="download" size={18} /></span>
+    {installers.map(({ route, icon }) => <span data-platform-icon={route} hidden><Icon name={icon} size={18} /></span>)}
+    <span data-download-label>Download for free</span>
+  </a>
+  <details class="download-picker" data-download-picker>
+    <summary class="download-toggle" aria-label="Choose another download"><Icon name="chevron" size={18} /></summary>
+    <ul class="download-popover">
+      {installers.map(({ route, name, architecture, icon }) => (
+        <li>
+          <a href={installerUrl(route)} data-download-build={route} data-label={`Download for ${name}`}>
+            <Icon name={icon} size={18} /><span><strong>{name}</strong><small>{architecture}</small></span>
+          </a>
+        </li>
+      ))}
+      <li class="download-all-link"><a href={downloadPage}><Icon name="download" size={18} />All downloads and setup</a></li>
+    </ul>
+  </details>
+</div>
+
+<script>
+  import { detectDownloadDevice } from '../lib/download-client';
+
+  const action = document.querySelector<HTMLElement>('[data-download-action]');
+  const picker = action?.querySelector<HTMLDetailsElement>('[data-download-picker]');
+  const toggle = picker?.querySelector('summary');
+  const primary = action?.querySelector<HTMLAnchorElement>('[data-download-primary]');
+  const label = action?.querySelector('[data-download-label]');
+
+  if (action && primary && label) {
+    void detectDownloadDevice(navigator).then((device) => {
+      if (device === 'phone' && action.dataset.handoff) {
+        primary.href = action.dataset.handoff;
+        label.textContent = 'Get it for your computer';
+      } else if (device) {
+        const build = action.querySelector<HTMLAnchorElement>(`[data-download-build="${device}"]`);
+        if (!build) return;
+        primary.href = build.href;
+        label.textContent = build.dataset.label ?? 'Download for free';
+        for (const icon of action.querySelectorAll<HTMLElement>('[data-platform-icon]')) {
+          icon.hidden = icon.dataset.platformIcon !== device;
+        }
+      }
+    });
+  }
+
+  if (picker && toggle) {
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !picker.contains(event.target)) picker.open = false;
+    });
+    picker.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !picker.open) return;
+      picker.open = false;
+      toggle.focus();
+    });
+  }
+</script>

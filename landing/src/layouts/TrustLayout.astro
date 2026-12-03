@@ -3,6 +3,7 @@ import '../styles/site.css';
 import SiteFooter from '../components/SiteFooter.astro';
 import Icon from '../components/Icon.astro';
 import { base, trustPages } from '../lib/site';
+import { downloadPage } from '../lib/downloads';
 
 interface Props {
   slug: string;
@@ -35,7 +36,7 @@ const { slug, title, description, icon, sections } = Astro.props;
             <a href={`${base}${page.slug}/`} aria-current={page.slug === slug ? 'page' : undefined}>{page.title}</a>
           ))}
         </div>
-        <a class="button nav-download" href={`${base}#download`}>Download</a>
+        <a class="button nav-download" href={downloadPage}>Download</a>
       </nav>
     </header>
     <main class="container trust-page" id="main">
