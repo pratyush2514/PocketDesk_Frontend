@@ -1,10 +1,12 @@
 # PocketDesk
 
-> PocketDesk is a desktop app for Windows, macOS, and Linux. It lets you search for and retrieve files from your computer, stream videos, and check computer status from Telegram on your phone.
+> PocketDesk is a desktop app for Windows, macOS, and Linux that lets you find and download files from your computer in Telegram on your phone.
 
-Install PocketDesk on the computer you want to reach. Open the app, scan its pairing QR code with your phone, tap Start in Telegram, and send `/ping` to verify the connection. Live requests require the desktop app to be running on an awake, connected computer.
+Install PocketDesk on the computer that has your files. Scan the QR code in the app with your phone, open the link, and tap Start in Telegram. Send `/ping` to check the connection. Keep the computer awake, online, and running PocketDesk for live requests. Search runs on your computer, and you can limit it to folders you choose.
 
-Free and Pro both work over Wi-Fi or mobile data. Pro offers larger files through expiring links, full video playback, and access to more computers. Where offline access is available, you can select a folder to save protected copies ahead of time or queue a request for when your computer comes back online.
+To open files when the computer is off, use **Available when PC is off** in the PocketDesk menu. Choose **Sync Downloads** or select another folder. PocketDesk saves encrypted copies of eligible files online. Send `/offline` in Telegram to check progress before shutting down. If there’s no saved copy, tap **Send when available** to keep the request for up to seven days.
+
+Free connects one computer and includes up to five files or video previews per day, with files up to 50 MB and video previews up to one minute. Pro connects more than one computer, adds protected downloads up to 2 GB and full video playback, and removes the daily plan limit. Both plans work over Wi-Fi or mobile data.
 
 ## Get started
 
@@ -17,7 +19,7 @@ Free and Pro both work over Wi-Fi or mobile data. Pro offers larger files throug
 ## Features and plans
 
 - [Features](https://www.pocketdesk.fyi/#features): File search, delivery, video playback, clipboard, and computer status.
-- [Offline access](https://www.pocketdesk.fyi/#offline): How prepared copies and queued requests work.
+- [Offline access](https://www.pocketdesk.fyi/#offline): How to open saved files while your computer is off.
 - [Free and Pro plans](https://www.pocketdesk.fyi/#pricing): Current plan features, prices, and availability.
 - [Frequently asked questions](https://www.pocketdesk.fyi/#questions): Answers about file limits, local mode, and privacy.
 

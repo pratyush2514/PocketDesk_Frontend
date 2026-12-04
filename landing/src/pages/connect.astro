@@ -12,7 +12,7 @@ const base = import.meta.env.BASE_URL;
   <head>
     <SeoHead
       title="Connect PocketDesk to Telegram | Setup Guide"
-      description="Install PocketDesk, scan the pairing QR code with your phone, and verify your computer’s connection in Telegram."
+      description="Install PocketDesk on your computer, scan its QR code with your phone, and check the connection in Telegram."
     />
   </head>
   <body>
@@ -21,7 +21,7 @@ const base = import.meta.env.BASE_URL;
 
       <header class="connect-intro">
         <h1>Connect your computer to Telegram</h1>
-        <p>Install PocketDesk on the computer you want to reach. Then use Telegram on your phone to look for a file or see if your computer is on.</p>
+        <p>Install PocketDesk on the computer you want to reach. Then use Telegram on your phone to find files or check if the computer is online.</p>
       </header>
 
       <section class="connect-options" aria-label="Choose where to start">
@@ -43,11 +43,12 @@ const base = import.meta.env.BASE_URL;
           <summary><span>I have PocketDesk open</span><Icon name="chevron" size={16} /></summary>
           <div class="connect-option">
             <ol>
-              <li>On your computer, open PocketDesk and look for the square code.</li>
+              <li>On your computer, open PocketDesk and look for the QR code.</li>
               <li>Point your phone’s camera at the code. Tap the link that appears, then tap <strong>Start</strong> in Telegram.</li>
-              <li>In the PocketDesk chat, send <code class="connect-message">/ping</code> to check that it can reach your computer.</li>
+              <li>In the PocketDesk chat, send <code class="connect-message">/ping</code> to check the connection.</li>
             </ol>
-            <p>If PocketDesk doesn’t reply, check that the computer is awake, online, and running PocketDesk.</p>
+            <p>If PocketDesk can’t reach the computer, check that it’s awake, online, and running the app.</p>
+            <p>For files you’ll need while the computer is off, <a href={`${base}remote-file-access/#offline`}>set up offline access</a> before shutdown.</p>
           </div>
         </details>
       </section>

@@ -37,27 +37,27 @@ const examples = [
     kind: 'video',
     filename: 'Harbor walkthrough.mp4',
     steps: [
-      { icon: 'video', label: 'Find the video on your computer' },
+      { icon: 'video', label: 'Choose the video file' },
       { icon: 'cloud', label: 'Upload it to cloud storage' },
       { icon: 'phone', label: 'Open and play it in the cloud app' },
     ],
     request: 'Play the harbor walkthrough.',
-    result: 'Up to one minute on Free. Full playback on Pro.',
+    result: 'Free preview or full playback with Pro',
   },
 ] as const;
 ---
 
 <section class="container section comparison" id="compare" aria-labelledby="comparison-title">
-  <h2 id="comparison-title">When the file you need is on your computer</h2>
-  <p class="intro">See how to open a document, photo, or video on your phone using familiar tools or by asking PocketDesk in Telegram.</p>
+  <h2 id="comparison-title">Three things you can ask for in Telegram</h2>
+  <p class="intro">Use these requests while your computer is awake, online, and running PocketDesk.</p>
 
   <div class="comparison-panel">
     <table aria-labelledby="comparison-title">
       <thead>
         <tr>
-          <th scope="col" id="comparison-usual"><span>Without PocketDesk</span></th>
+          <th scope="col" id="comparison-usual"><span>Using email or cloud storage</span></th>
           <th scope="col" id="comparison-pocketdesk">
-            <span><img src={`${base}pocketdesk.svg`} width="24" height="24" alt="" />With PocketDesk</span>
+            <span><img src={`${base}pocketdesk.svg`} width="24" height="24" alt="" />Using PocketDesk</span>
           </th>
         </tr>
       </thead>
@@ -100,8 +100,8 @@ const examples = [
       ))}
       <tfoot>
         <tr>
-          <td headers="comparison-usual"><strong>Already sent or synced?</strong> You can open that copy even when your computer is off.</td>
-          <td headers="comparison-pocketdesk"><strong>Getting a file on demand?</strong> Keep your computer awake, online, and running PocketDesk. It can search the folders you’ve allowed.</td>
+          <td headers="comparison-usual">If you already emailed or uploaded the file, you can open that copy while your computer is off.</td>
+          <td headers="comparison-pocketdesk">To open a PocketDesk copy while your computer is off, <a href="#offline">save it ahead of time</a>.</td>
         </tr>
       </tfoot>
     </table>

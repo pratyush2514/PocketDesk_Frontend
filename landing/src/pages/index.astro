@@ -13,9 +13,9 @@ import { downloadPage } from '../lib/downloads';
 import { base, bot, checkout, contact } from '../lib/site';
 import '../styles/download.css';
 
-const title = 'PocketDesk | Remote File Access from Telegram';
-const description = 'PocketDesk lets you find and download files from your Windows, Mac, or Linux computer using Telegram on your phone. You can also stream videos and check whether your computer is online.';
-const seoDescription = 'Use PocketDesk to search and download files from your Windows, Mac, or Linux computer in Telegram. Stream videos, check computer status, and start free.';
+const title = 'Access Computer Files from Telegram | PocketDesk';
+const description = 'Find and download files from your Windows, Mac, or Linux computer using Telegram. Keep your computer awake and online for live requests, or save copies ahead of time to open them when it’s off.';
+const seoDescription = 'Find and download computer files from Telegram with PocketDesk for Windows, Mac, and Linux. Save copies to open when your computer is off.';
 const site = Astro.site;
 if (!site) throw new Error('Set the Astro site URL before building the PocketDesk homepage.');
 const structuredData = {
@@ -39,10 +39,11 @@ const structuredData = {
       applicationCategory: 'UtilitiesApplication',
       installUrl: new URL(downloadPage, site).href,
       featureList: [
-        'Search selected folders by file name or document contents',
+        'Find files by name or by words in supported documents',
         'Receive files from your computer in Telegram',
-        'Stream videos from your computer',
-        'Check computer status from Telegram',
+        'Open saved copies in Telegram when your computer is off',
+        'Watch video previews on Free or full videos on Pro',
+        'Check if your computer is online from Telegram',
       ],
       image: new URL(`${base}pocketdesk-social.jpg`, site).href,
       offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
@@ -51,23 +52,23 @@ const structuredData = {
 };
 
 const facts = [
-  { id: 'private-search', title: 'Search stays on your computer', detail: 'Choose which folders PocketDesk can search.', icon: 'search' },
-  { id: 'encrypted-files', title: 'Protected links for large files', detail: 'Pro protects large files before they leave your computer and sends a link that expires.', icon: 'lock' },
-  { id: 'phone-access', title: 'One Telegram chat', detail: 'Ask for a file in your own words or use a shortcut.', icon: 'telegram' },
-  { id: 'works-away', title: 'Away from home', detail: 'Both plans work over mobile data and other Wi-Fi networks.', icon: 'globe' },
+  { id: 'private-search', title: 'Search on your computer', detail: 'You can limit searches to folders you choose.', icon: 'search' },
+  { id: 'encrypted-files', title: 'Choose what to save online', detail: 'Copies for offline access are encrypted.', icon: 'lock' },
+  { id: 'phone-access', title: 'Use Telegram on your phone', detail: 'Install PocketDesk on the computer you want to reach.', icon: 'telegram' },
+  { id: 'works-away', title: 'Works away from home', detail: 'Use Wi-Fi or mobile data with either plan.', icon: 'globe' },
 ] as const;
 
 const questions = [
-  { id: 'awake-question', title: 'Does my computer need to be on?', answer: 'To search for files, play videos, or lock the screen, leave PocketDesk running on a computer that’s awake and connected to the internet. If offline access is available in your app, you can open files you saved ahead of time or ask PocketDesk to try again when your computer is back online.' },
-  { id: 'privacy-question', title: 'Where do my files go?', answer: 'PocketDesk searches on your computer. Files shared in chat go through Telegram. Large files use protected links that expire. If you choose to make folders available while your computer is off, PocketDesk stores protected copies online.' },
-  { id: 'plans-question', title: 'Can I use Free away from home?', answer: 'Yes. Use Telegram over mobile data or any Wi-Fi connection. Leave your computer awake, online, and running PocketDesk.' },
-  { id: 'limits-question', title: 'What counts toward the daily limit on Free?', answer: 'Each file or video preview you receive in Telegram counts as one. Looking for a file or checking whether your computer is on doesn’t count. You get five more each day at midnight UTC, which may be a different time where you live.' },
-  { id: 'downloads-question', title: 'What if my download link expires?', answer: 'Ask PocketDesk for the file again in Telegram to get a fresh link.' },
-  { id: 'devices-question', title: 'Can I switch computers?', answer: 'With Pro, scan the code on each computer with the same Telegram account. Send /computers in the chat to see your computers and choose which one to use.' },
-  { id: 'sync-question', title: 'How do I get to files when my computer is off?', answer: 'Open the PocketDesk menu on your computer. If you see “Available when PC is off”, choose a folder and leave the app open until the copies are ready. Send /offline in Telegram to check what you can open.' },
-  { id: 'request-question', title: 'How long will PocketDesk hold my request?', answer: 'PocketDesk saves your request for up to seven days and replies in Telegram when your computer comes back online. Send /requests in Telegram to see or cancel saved requests.' },
-  { id: 'local-question', title: 'Can I use PocketDesk without Telegram?', answer: 'Yes, if you set up the optional local mode on your computer. You can then use a browser on the same Wi-Fi network to find and download files up to 50 MB, see what you last copied, or lock the screen.' },
-  { id: 'image-question', title: 'Can I search for words in images and scans?', answer: 'Some versions of PocketDesk for Windows can find words in images and scanned PDFs. This depends on the text-reading tools and languages installed on your computer.' },
+  { id: 'awake-question', title: 'Can I get files when my computer is off?', answer: 'Yes, if PocketDesk saved a copy before the computer shut down. For a live search, video playback, or actions like locking the screen, keep the computer awake, online, and running PocketDesk.' },
+  { id: 'sync-question', title: 'How do I set up offline access?', answer: 'In PocketDesk’s menu, open “Available when PC is off” and select “Sync Downloads” or choose a folder. Keep the app running until it finishes. Send /offline in Telegram to check progress. Each computer can save up to five folders and 500 files, with a 50 MB limit per file and about half a gigabyte in total.' },
+  { id: 'request-question', title: 'What if the file wasn’t saved before shutdown?', answer: 'Tap “Send when available” in Telegram. PocketDesk keeps the request for up to seven days and tries again when your computer reconnects with PocketDesk running. Send /requests to see or cancel saved requests.' },
+  { id: 'privacy-question', title: 'Where does PocketDesk keep my files?', answer: 'PocketDesk searches on your computer. Files sent as chat attachments go through Telegram. Large downloads use links that expire. When you turn on offline access for a folder, PocketDesk stores encrypted copies of eligible files online.' },
+  { id: 'plans-question', title: 'Can I use PocketDesk Free away from home?', answer: 'Yes. Use Telegram over Wi-Fi or mobile data. For live requests, your computer needs to be awake, online, and running PocketDesk.' },
+  { id: 'limits-question', title: 'What counts toward the Free daily limit?', answer: 'Each file or video preview you receive in Telegram counts as one of your five daily deliveries. Searches and status checks don’t count. The limit resets at midnight UTC.' },
+  { id: 'downloads-question', title: 'What if my download link expires?', answer: 'Ask for the file again in Telegram while your computer is awake, online, and running PocketDesk.' },
+  { id: 'devices-question', title: 'Can I connect more than one computer?', answer: 'Yes, with Pro. Connect each computer to the same Telegram account, then send /computers to choose which one to use.' },
+  { id: 'local-question', title: 'Can I use PocketDesk without Telegram?', answer: 'Yes. You can set up the browser option on your computer and use it from a device on the same Wi-Fi network.' },
+  { id: 'image-question', title: 'Can I search for words in images and scans?', answer: 'PocketDesk for Windows can search for words in images and scanned PDFs when text recognition is set up.' },
 ] as const;
 ---
 
@@ -94,11 +95,11 @@ const questions = [
       <section class="container hero" aria-labelledby="hero-title">
         <div class="intro-copy">
           <a class="desktop-platforms" href={downloadPage} aria-label="Downloads for Windows, macOS, and Linux"><span><Icon name="windows" size={15} />Windows</span><span><Icon name="apple" size={15} />macOS</span><span><Icon name="linux" size={15} />Linux</span></a>
-          <h1 id="hero-title">Access your computer’s files from Telegram.</h1>
+          <h1 id="hero-title">Get files from your computer in Telegram</h1>
           <p>{description}</p>
           <div class="action-row">
             <DownloadAction />
-            <a class="button quiet" href="#demo">Try the demo</a>
+            <a class="button quiet" href="#demo">See example requests</a>
           </div>
         </div>
         <div class="demo-landscape"><ChatDemo /></div>
@@ -114,10 +115,10 @@ const questions = [
       <FileComparison />
 
       <section class="container section" id="features" aria-labelledby="features-title">
-        <h2 class="section-head" id="features-title">What you can do from chat</h2>
+        <h2 class="section-head" id="features-title">What you can do in Telegram</h2>
         <div class="features-grid">
           <article class="feature search-tile" data-feature-flow>
-            <div><h3>Find a file by name or what’s inside</h3><p>Remember a few words from a document? Ask PocketDesk to find it, then pick the file you want.</p></div>
+            <div><h3>Search by file name or document text</h3><p>Ask for a file by name or by a few words you remember from a supported document. Then choose from the results.</p></div>
             <div class="file-example">
               <div class="mini-title"><span class="traffic-lights" aria-hidden="true"></span><span>Search results</span></div>
               <p class="example-request" data-flow-step="request"><Icon name="search" size={16} /> workshop schedule</p>
@@ -126,12 +127,12 @@ const questions = [
           </article>
 
           <article class="feature video-tile" data-feature-flow>
-            <div><h3>Play videos from your computer</h3><p>Watch a one-minute preview on Free. With Pro, play the full video, jump to any scene, or pick up where you left off.</p></div>
+            <div><h3>Play videos from your computer</h3><p>Free sends up to the first minute of a video. Pro lets you watch the full video, skip ahead, and resume where you left off.</p></div>
             <figure class="player">
               <div class="player-preview">
                 <Image
                   src={player}
-                  alt="PocketDesk playing a video from your computer"
+                  alt="Example of a video playing in PocketDesk"
                   widths={[480, 768, 1260]}
                   sizes="(max-width: 43rem) 86vw, 450px"
                 />
@@ -141,32 +142,32 @@ const questions = [
           </article>
 
           <article class="feature transfer-tile" data-feature-flow>
-            <div><h3>Get the original file</h3><p>Receive files up to 50 MB in Telegram. With Pro, get files up to 2 GB through a protected link that expires.</p></div>
+            <div><h3>Get the original file</h3><p>Get files up to 50 MB as Telegram attachments. Pro can send larger files up to 2 GB through a protected link that expires.</p></div>
             <div class="share-demo">
               <p class="message sent" data-flow-step="request">Send me the site photos</p>
               <div class="message received" data-flow-step="response">
-                <div class="attachment"><span class="lock-confirmation" data-flow-step="detail"><Icon name="lock" size={20} /></span><div><strong>Site photos.zip</strong><small>840 MB · Protected download</small></div></div>
+                <div class="attachment"><span class="lock-confirmation" data-flow-step="detail"><Icon name="lock" size={20} /></span><div><strong>Site photos.zip</strong><small>840 MB · Pro download</small></div></div>
               </div>
             </div>
           </article>
 
           <article class="feature control-tile" data-feature-flow>
-            <div><h3>Get a link or note you copied</h3><p>See what you last copied on your computer, or send it text to paste when you get back.</p></div>
+            <div><h3>Get a link or note you copied</h3><p>See the text you copied on your computer, or send it text you can paste when you get back.</p></div>
             <div class="compact-demo">
               <Icon name="clipboard" size={25} /><code data-flow-step="request">/clipboard</code><p data-flow-step="response">Meet at the north entrance.</p>
             </div>
           </article>
 
           <article class="feature power-tile" data-feature-flow>
-            <div><h3>Check on your computer</h3><p>See whether your computer is awake and which folders PocketDesk can search. If you’ve allowed it, you can also lock the screen from Telegram.</p></div>
+            <div><h3>See if your computer is online</h3><p>Check whether PocketDesk can reach your computer. You can also ask it to lock the screen if you’ve allowed that action.</p></div>
             <div class="power-demo">
               <code data-flow-step="request">/ping</code>
-              <div class="pc-status" data-flow-step="response"><Icon name="moon" size={30} /><span><strong>Your PC is asleep</strong><small>Try again when it’s awake.</small></span></div>
+              <div class="pc-status" data-flow-step="response"><Icon name="moon" size={30} /><span><strong>Your PC is asleep</strong><small>Check again when it wakes.</small></span></div>
             </div>
           </article>
 
           <article class="feature log-tile" data-feature-flow>
-            <div><h3>Check whether a job finished</h3><p>If an app writes a progress report to a file, ask PocketDesk for the latest lines.</p></div>
+            <div><h3>Check on an export</h3><p>If an app saves its progress in a text file, ask PocketDesk to show the latest lines.</p></div>
             <div class="log-demo"><span><Icon name="terminal" size={16} />export.log</span><code><span data-flow-step="line">Rendering preview</span><span data-flow-step="line">Render complete</span><span data-flow-step="line">Saved to Exports</span></code></div>
           </article>
         </div>
@@ -175,14 +176,14 @@ const questions = [
       <section class="container section" id="offline" aria-labelledby="offline-title">
         <div class="offline-feature" data-feature-flow>
           <div class="offline-copy">
-            <h2 id="offline-title">Get to your files while your computer is off.</h2>
-            <p>If you see “Available when PC is off” in PocketDesk, choose which folders to copy ahead of time. You can open those copies in Telegram. If a file isn’t ready, save the request and PocketDesk will try again when your computer comes back online.</p>
-            <a href="#sync-question">How to get files when your computer is off</a>
+            <h2 id="offline-title">Open saved files when your computer is off</h2>
+            <p>Choose Downloads or another folder in PocketDesk and let it finish saving copies before shutdown. You can open those copies from Telegram while your computer is off. If there’s no saved copy, tap “Send when available” to save the request for up to seven days.</p>
+            <a href="#sync-question">Set up offline access and check the limits</a>
           </div>
           <section class="offline-demo" aria-label="Example offline requests">
             <p class="offline-state"><Icon name="moon" size={18} /> Computer is off</p>
-            <div class="offline-result" data-flow-step="request"><span class="offline-icon synced"><Icon name="file" size={22} /></span><div><strong>Venue brief.pdf</strong><small>Saved copy ready to open</small></div></div>
-            <div class="offline-result" data-flow-step="response"><span class="offline-icon"><Icon name="download" size={22} /></span><div><strong>Site photos.zip</strong><small>Waiting for your computer</small></div></div>
+            <div class="offline-result" data-flow-step="request"><span class="offline-icon synced"><Icon name="file" size={22} /></span><div><strong>Venue brief.pdf</strong><small>Ready to open</small></div></div>
+            <div class="offline-result" data-flow-step="response"><span class="offline-icon"><Icon name="download" size={22} /></span><div><strong>Travel itinerary.pdf</strong><small>Request saved · waiting for your computer</small></div></div>
           </section>
         </div>
       </section>
@@ -191,8 +192,8 @@ const questions = [
         <h2 class="section-head" id="setup-title">Connect your computer to Telegram</h2>
         <ol class="setup-steps">
           <li><div><h3>Install PocketDesk</h3><p>Download and open the desktop app.</p></div></li>
-          <li><div><h3>Connect to Telegram</h3><p>Scan the code on your computer with your phone’s camera, then tap Start in Telegram.</p></div></li>
-          <li><div><h3>Choose folders and try a search</h3><p>Pick what PocketDesk can access, then ask “Find my venue brief” in Telegram.</p></div></li>
+          <li><div><h3>Connect to Telegram</h3><p>Scan the QR code shown in PocketDesk with your phone’s camera. Open the link and tap Start in Telegram.</p></div></li>
+          <li><div><h3>Ask for a file</h3><p>In Telegram, ask “Find my venue brief.” To search only certain folders, change the search setting in the PocketDesk menu.</p></div></li>
         </ol>
         <figure class="pairing">
           <div class="pairing-shot">
@@ -201,24 +202,24 @@ const questions = [
               <img src={`${base}media/connect-qr.png`} alt="Open the PocketDesk setup guide" width="256" height="256" loading="lazy" decoding="async" />
             </a>
           </div>
-          <figcaption>Open the <a href={`${base}connect/`}>setup guide</a> to pair your computer, or see <a href={`${base}remote-file-access/`}>how to find and download a file from Telegram</a>.</figcaption>
+          <figcaption>Open the <a href={`${base}connect/`}>setup guide</a> to connect your computer, or see <a href={`${base}remote-file-access/`}>how to find and download a file from Telegram</a>.</figcaption>
         </figure>
       </section>
 
       <section class="container section pricing" id="pricing" aria-labelledby="pricing-title">
         <div class="pricing-intro">
-          <h2 id="pricing-title">Start free. Upgrade when you need more.</h2>
-          <p>Both plans work in Telegram over Wi-Fi or mobile data. Pro adds bigger files, full videos, and more computers.</p>
+          <h2 id="pricing-title">PocketDesk Free and Pro</h2>
+          <p>Find files and open saved copies on either plan. Pro adds larger downloads, full videos, and access to more computers.</p>
         </div>
         <div class="plan-grid">
           <article class="plan">
             <h3>PocketDesk Free</h3>
-            <div class="price"><strong>$0</strong> <span>no payment required</span></div>
+            <div class="price"><strong>$0</strong></div>
             <ul class="plan-benefits">
               <li><Icon name="check" size={17} /> Connect one computer</li>
-              <li><Icon name="check" size={17} /> Find files, see what you copied, and check or lock your computer</li>
-              <li><Icon name="check" size={17} /> Receive files up to 50 MB and one-minute video previews</li>
-              <li><Icon name="check" size={17} /> Receive five files or video previews a day</li>
+              <li><Icon name="check" size={17} /> Search for files and check your computer’s status</li>
+              <li><Icon name="check" size={17} /> Files up to 50 MB and video previews up to one minute</li>
+              <li><Icon name="check" size={17} /> Up to five files or video previews a day</li>
             </ul>
             <a href={`${base}connect/`} class="button quiet">Set up PocketDesk Free</a>
           </article>
@@ -226,19 +227,19 @@ const questions = [
             <h3>PocketDesk Pro</h3>
             <div class="price"><strong>$19</strong> <span>one-time payment</span></div>
             <ul class="plan-benefits">
-              <li><Icon name="check" size={17} /> Link and switch between computers in the same chat</li>
+              <li><Icon name="check" size={17} /> Connect and switch between computers</li>
               <li><Icon name="check" size={17} /> Get files up to 2 GB through protected links</li>
-              <li><Icon name="check" size={17} /> Play full videos and jump to any scene</li>
-              <li><Icon name="check" size={17} /> No daily limit on files or previews</li>
+              <li><Icon name="check" size={17} /> Watch and skip through full videos</li>
+              <li><Icon name="check" size={17} /> No daily file or video delivery limit</li>
             </ul>
-            {checkout && <p class="purchase-note">After connecting your computer, send <code>/upgrade</code> in Telegram to get the code you’ll use to buy Pro.</p>}
-            {checkout ? <a href={checkout.href} class="button" data-pro-checkout>Buy PocketDesk Pro</a> : <p class="purchase-note">Pro is currently unavailable for purchase.</p>}
+            {checkout && <p class="purchase-note">Connect your computer and send <code>/upgrade</code> in Telegram for your device code. We activate Pro after confirming your payment.</p>}
+            {checkout ? <a href={checkout.href} class="button" data-pro-checkout>Buy PocketDesk Pro</a> : <p class="purchase-note">Checkout is currently unavailable on this site.</p>}
           </article>
         </div>
       </section>
 
       <section class="container section faq" id="questions" aria-labelledby="faq-title">
-        <h2 class="section-head" id="faq-title">Before you connect</h2>
+        <h2 class="section-head" id="faq-title">Frequently asked questions</h2>
         <div class="faq-list">
           {questions.map(({ id, title, answer }) => (
             <details id={id}>
@@ -252,8 +253,8 @@ const questions = [
       <section class="container section" aria-labelledby="closing-title">
         <div class="landscape-close">
           <div>
-            <h2 id="closing-title">Find your first file from Telegram.</h2>
-            <p>Install PocketDesk, scan the code on your computer, and ask for a file.</p>
+            <h2 id="closing-title">Find your first file in Telegram</h2>
+            <p>Install PocketDesk on your computer to get started.</p>
             <a class="button download-main" href={downloadPage}><Icon name="download" size={18} />Get PocketDesk</a>
           </div>
         </div>
@@ -265,7 +266,7 @@ const questions = [
         <a class="brand" href="#top"><img src={`${base}pocketdesk.svg`} width="30" height="30" alt="" />PocketDesk</a>
         <div><strong>Product</strong><a href="#features">Features</a><a href="#setup">Setup</a><a href={downloadPage}>Download</a><a href="#pricing">Pricing</a></div>
         <div><strong>Privacy &amp; terms</strong><a href={`${base}privacy/`}>Privacy Policy</a><a href={`${base}terms/`}>Terms and Conditions</a><a href={`${base}security/`}>Security</a><SiteAnalytics /></div>
-        <div><strong>Help</strong><a href="#questions">Common questions</a><a href={contact ?? `${base}support/`}>{contact ? 'Contact support' : 'Setup and help'}</a><a href={bot}>Open PocketDesk in Telegram</a></div>
+        <div><strong>Help</strong><a href="#questions">FAQs</a><a href={contact ?? `${base}support/`}>{contact ? 'Contact support' : 'Setup and help'}</a><a href={bot}>Open PocketDesk in Telegram</a></div>
       </div>
       <FooterCredit />
     </footer>

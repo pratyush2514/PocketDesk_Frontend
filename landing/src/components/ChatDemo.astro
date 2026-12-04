@@ -5,15 +5,15 @@ import Icon from './Icon.astro';
 
 const base = import.meta.env.BASE_URL;
 const examples = [
-  { id: 'files', label: 'Find a file', location: 'Downloads', request: 'Send me the venue brief from Downloads', title: 'Venue brief.pdf', detail: 'Original PDF', reply: 'Found in Downloads.', source: ['Site photos.zip', 'Venue brief.pdf', 'Workshop schedule.pdf'] },
-  { id: 'video', label: 'Watch a video', location: 'Videos', request: 'Play Coastline at dusk', title: 'Coastline at dusk', detail: 'PocketDesk player', reply: 'Found your video.', source: ['Harbor timelapse.mp4', 'Coastline at dusk.mp4', 'Workshop recap.mp4'] },
-  { id: 'clipboard', label: 'Copy text', location: 'Clipboard', request: 'Copy “Meet at the north entrance” to clipboard', title: 'Copied to desktop', detail: 'Clipboard', reply: 'Meet at the north entrance', source: ['Meet at the north entrance'] },
-  { id: 'log', label: 'Check an export', location: 'Exports', request: 'Show the last 3 lines of export.log', title: 'export.log', detail: 'Last 3 lines', reply: 'Render complete. Saved to Exports.', source: ['export.log', 'render-settings.json', 'Final cut.mp4'], lines: ['Rendering preview', 'Render complete', 'Saved to Exports'] },
+  { id: 'files', label: 'Find a file', location: 'Downloads', request: 'Send me the venue brief from Downloads', title: 'Venue brief.pdf', detail: 'PDF attachment', reply: 'Found in Downloads.', source: ['Site photos.zip', 'Venue brief.pdf', 'Workshop schedule.pdf'] },
+  { id: 'video', label: 'Watch a video', location: 'Videos', request: 'Play Coastline at dusk', title: 'Coastline at dusk', detail: 'Free preview · up to one minute', reply: 'Found your video.', source: ['Harbor timelapse.mp4', 'Coastline at dusk.mp4', 'Workshop recap.mp4'] },
+  { id: 'clipboard', label: 'Send text to your computer', location: 'Clipboard', request: 'Copy Meet at the north entrance to clipboard', title: 'Text copied', detail: 'On your computer', reply: 'Meet at the north entrance', source: ['Meet at the north entrance'] },
+  { id: 'log', label: 'Check an export', location: 'Exports', request: 'Show the last 3 lines of export.log', title: 'export.log', detail: 'Latest entries', reply: 'Render complete. Saved to Exports.', source: ['export.log', 'render-settings.json', 'Final cut.mp4'], lines: ['Rendering preview', 'Render complete', 'Saved to Exports'] },
 ] as const;
 ---
 
 <div class="demo" id="demo" data-demo>
-  <fieldset class="demo-controls" data-controls hidden aria-label="Try a Telegram request">
+  <fieldset class="demo-controls" data-controls hidden aria-label="Choose an example Telegram request">
     {examples.map((item, index) => (
       <button type="button" data-example aria-controls={`example-${item.id}`} aria-pressed={index === 0 ? 'true' : 'false'}>{item.label}</button>
     ))}
@@ -28,7 +28,7 @@ const examples = [
       {examples.map((item, index) => (
         <div class="demo-view" id={`example-${item.id}`} data-panel hidden={index !== 0}>
           <section class="workspace" aria-label={`Example ${item.location.toLowerCase()} on the computer`}>
-            <div class="workspace-bar"><span aria-hidden="true" class="workspace-lights"><i></i><i></i><i></i></span><span>Desktop preview</span></div>
+            <div class="workspace-bar"><span aria-hidden="true" class="workspace-lights"><i></i><i></i><i></i></span><span>Example computer</span></div>
             <div class="workspace-sidebar">
               <span class="workspace-brand"><img src={`${base}pocketdesk.svg`} width="22" height="22" alt="" /> PocketDesk</span>
               {examples.map((entry) => (
@@ -56,7 +56,7 @@ const examples = [
                 <div class="attachment"><Icon name={item.id === 'video' ? 'video' : item.id === 'clipboard' ? 'clipboard' : item.id === 'log' ? 'terminal' : 'file'} size={23} /><div><strong>{item.title}</strong><small>{item.detail}</small></div></div>
                 {item.id === 'video' ? (
                   <div class="chat-playback">
-                    <Image src={coastline} width={480} alt="Sample video preview showing a coastline at dusk" />
+                    <Image src={coastline} width={480} alt="Example video preview of a coastline at dusk" />
                     <span class="playback-track" aria-hidden="true"><span></span></span>
                   </div>
                 ) : item.id === 'log' ? (

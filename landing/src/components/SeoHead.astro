@@ -11,7 +11,7 @@ const site = Astro.site;
 if (!site) throw new Error('Set the Astro site URL before rendering SEO metadata.');
 const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), site);
 const socialImage = new URL(`${base}pocketdesk-social.jpg`, site);
-const imageAlt = 'PocketDesk. Access files on your computer from Telegram.';
+const imageAlt = 'PocketDesk lets you find and download computer files in Telegram.';
 ---
 
 <meta charset="UTF-8" />
